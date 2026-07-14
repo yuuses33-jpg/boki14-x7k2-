@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>簿記3級 14日間チャレンジ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#F6F5EF; --surface:#FFFFFF; --surface2:#F0EFE6;
+  --ink:#1C2420; --muted:#5F6963; --line:#E1DFD3;
+  --accent:#0E6B4F; --accent-soft:#E2EFE9; --on-accent:#FFFFFF;
+  --debit:#2B5FA3; --debit-soft:#E7EEF7; --credit:#B44A46; --credit-soft:#F7EAE9;
+  --good:#0E6B4F; --good-soft:#E2EFE9; --bad:#B44A46; --bad-soft:#F7EAE9; --warn:#8A6A1F;
+  --shadow:0 1px 3px rgba(28,36,32,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111714; --surface:#1A211D; --surface2:#202823;
+    --ink:#E7EAE4; --muted:#9AA69E; --line:#2C362F;
+    --accent:#4BAE87; --accent-soft:#1E332B; --on-accent:#0D1512;
+    --debit:#7FA9DE; --debit-soft:#1D2836; --credit:#DE8B85; --credit-soft:#34211F;
+    --good:#4BAE87; --good-soft:#1E332B; --bad:#DE8B85; --bad-soft:#34211F; --warn:#CBA24C;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111714; --surface:#1A211D; --surface2:#202823;
+  --ink:#E7EAE4; --muted:#9AA69E; --line:#2C362F;
+  --accent:#4BAE87; --accent-soft:#1E332B; --on-accent:#0D1512;
+  --debit:#7FA9DE; --debit-soft:#1D2836; --credit:#DE8B85; --credit-soft:#34211F;
+  --good:#4BAE87; --good-soft:#1E332B; --bad:#DE8B85; --bad-soft:#34211F; --warn:#CBA24C;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+:root[data-theme="light"]{
+  --bg:#F6F5EF; --surface:#FFFFFF; --surface2:#F0EFE6;
+  --ink:#1C2420; --muted:#5F6963; --line:#E1DFD3;
+  --accent:#0E6B4F; --accent-soft:#E2EFE9; --on-accent:#FFFFFF;
+  --debit:#2B5FA3; --debit-soft:#E7EEF7; --credit:#B44A46; --credit-soft:#F7EAE9;
+  --good:#0E6B4F; --good-soft:#E2EFE9; --bad:#B44A46; --bad-soft:#F7EAE9; --warn:#8A6A1F;
+  --shadow:0 1px 3px rgba(28,36,32,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  font-size:15px; line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif}
+#app{max-width:560px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+.top{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  padding:18px 2px 12px;border-bottom:2px solid var(--ink);margin-bottom:16px;
+}
+.top .brand{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:19px;letter-spacing:.06em}
+.top .brand small{font-size:12px;color:var(--muted);letter-spacing:.14em;margin-left:8px;font-family:"Hiragino Sans","Yu Gothic UI",sans-serif}
+.top button{background:none;border:none;color:var(--muted);font-size:12px;letter-spacing:.08em;padding:4px}
+
+/* generic */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:var(--shadow)}
+.btn{
+  display:inline-block;background:var(--accent);color:var(--on-accent);border:none;border-radius:8px;
+  padding:12px 20px;font-weight:600;letter-spacing:.04em;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.wide{display:block;width:100%;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:600;text-transform:uppercase}
+.muted{color:var(--muted)}
+h1,h2,h3{text-wrap:balance;line-height:1.4}
+
+/* home */
+.hero{margin:4px 0 20px}
+.hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;font-weight:600;margin:6px 0 4px;letter-spacing:.03em}
+.hero p{margin:0;color:var(--muted);font-size:13px}
+.progressbar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.progressbar>div{height:100%;background:var(--accent);border-radius:4px;transition:width .4s ease}
+@media (prefers-reduced-motion: reduce){.progressbar>div{transition:none}}
+.progress-note{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+
+.today-card{border-left:4px solid var(--accent);margin-bottom:18px}
+.today-card .eyebrow{margin-bottom:2px}
+.today-card h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;margin:2px 0 4px}
+.today-card .meta{font-size:12px;color:var(--muted);margin-bottom:12px}
+
+.daylist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.daylist li{border-bottom:1px solid var(--line)}
+.daylist button{
+  display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;
+  padding:12px 4px;text-align:left;color:var(--ink);
+}
+.daynum{
+  flex:0 0 auto;width:40px;text-align:center;font-variant-numeric:tabular-nums;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;font-weight:600;
+  border-right:1px solid var(--line);
+}
+.daynum small{display:block;font-size:10px;color:var(--muted);font-family:"Hiragino Sans","Yu Gothic UI",sans-serif;font-weight:400}
+.dayinfo{flex:1;min-width:0}
+.dayinfo .t{font-weight:600;font-size:14px}
+.dayinfo .s{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{flex:0 0 auto;font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.status.todo{background:var(--surface2);color:var(--muted)}
+.status.part{background:var(--debit-soft);color:var(--debit)}
+.status.done{background:var(--good-soft);color:var(--good)}
+.status.today-mark{background:var(--accent);color:var(--on-accent)}
+.home-tools{display:flex;gap:10px;margin-top:20px}
+.home-tools .btn{flex:1;font-size:13px;padding:10px}
+
+/* day view */
+.crumb{background:none;border:none;color:var(--muted);font-size:13px;padding:8px 0;letter-spacing:.04em}
+.dayhead{margin:2px 0 14px}
+.dayhead h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:23px;margin:2px 0 2px;font-weight:600}
+.dayhead .meta{font-size:12px;color:var(--muted)}
+.tabs{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px;background:var(--surface)}
+.tabs button{flex:1;border:none;background:none;padding:10px;font-weight:600;font-size:14px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+
+/* lesson */
+.lesson h3{
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;margin:26px 0 8px;
+  padding-left:10px;border-left:3px solid var(--accent);font-weight:600;
+}
+.lesson h3:first-child{margin-top:4px}
+.lesson p{margin:8px 0;max-width:38em}
+.lesson ul{margin:8px 0;padding-left:22px}
+.lesson li{margin:3px 0}
+.point{
+  background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px;
+}
+.point b:first-child{color:var(--accent)}
+table.jt{
+  border-collapse:collapse;margin:10px 0;font-size:13.5px;width:100%;max-width:420px;
+  font-variant-numeric:tabular-nums;background:var(--surface);
+}
+table.jt th{
+  border:1px solid var(--line);padding:4px 10px;font-weight:600;font-size:12px;letter-spacing:.1em;
+}
+table.jt th.dh{color:var(--debit);background:var(--debit-soft)}
+table.jt th.ch{color:var(--credit);background:var(--credit-soft)}
+table.jt td{border:1px solid var(--line);padding:5px 10px;width:50%;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.dr{color:var(--debit);font-weight:600}
+.cr{color:var(--credit);font-weight:600}
+.lesson-done{margin:26px 0 8px}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.qhead .n{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:16px;font-weight:600}
+.qhead .cat{font-size:11px;color:var(--muted);letter-spacing:.1em}
+.qbar{height:4px;background:var(--surface2);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.qbar>div{height:100%;background:var(--accent)}
+.qtext{font-size:15px;margin-bottom:14px;max-width:38em}
+.qtext .yen{font-variant-numeric:tabular-nums}
+
+.jform{display:grid;gap:12px}
+.jside{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.jside .side-label{font-size:12px;font-weight:600;letter-spacing:.12em;padding:6px 12px}
+.jside.debit .side-label{background:var(--debit-soft);color:var(--debit)}
+.jside.credit .side-label{background:var(--credit-soft);color:var(--credit)}
+.jrow{display:flex;gap:8px;padding:7px 10px;border-top:1px solid var(--line)}
+.jrow select{
+  flex:1.3;min-width:0;padding:9px 8px;border:1px solid var(--line);border-radius:7px;
+  background:var(--surface);color:var(--ink);font-size:14px;
+}
+.jrow input{
+  flex:1;min-width:0;padding:9px 8px;border:1px solid var(--line);border-radius:7px;
+  background:var(--surface);color:var(--ink);font-size:14px;text-align:right;font-variant-numeric:tabular-nums;
+}
+.choices{display:grid;gap:8px}
+.choices button{
+  text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);color:var(--ink);line-height:1.6;
+}
+.choices button[data-sel="1"]{border-color:var(--accent);background:var(--accent-soft)}
+.numform{display:flex;gap:8px;align-items:center}
+.numform input{
+  flex:1;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:16px;text-align:right;
+  background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.numform .unit{color:var(--muted)}
+.qactions{margin-top:16px}
+
+.feedback{margin-top:16px;border-radius:9px;padding:12px 14px;font-size:14px}
+.feedback.ok{background:var(--good-soft)}
+.feedback.ng{background:var(--bad-soft)}
+.feedback .verdict{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:16px;margin-bottom:6px}
+.feedback.ok .verdict{color:var(--good)}
+.feedback.ng .verdict{color:var(--bad)}
+.feedback .expl{margin-top:8px;color:var(--ink)}
+
+/* result */
+.result{text-align:center;padding:28px 16px}
+.result .score{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:44px;font-weight:600;font-variant-numeric:tabular-nums}
+.result .score small{font-size:18px;color:var(--muted)}
+.result .grade{font-size:15px;margin:6px 0 18px}
+.result .btnrow{display:grid;gap:10px;max-width:300px;margin:0 auto}
+
+/* onboarding */
+.onb{padding-top:34px;text-align:center}
+.onb .mark{
+  width:64px;height:64px;border-radius:14px;background:var(--accent);color:var(--on-accent);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:30px;font-weight:600;
+}
+.onb h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:24px;margin:0 0 8px}
+.onb p{color:var(--muted);font-size:13.5px;max-width:24em;margin:0 auto 8px}
+.onb .datefield{margin:22px auto 14px;max-width:280px;text-align:left}
+.onb label{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.onb input[type=date]{
+  display:block;width:100%;margin-top:6px;padding:11px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit;
+}
+.onb .btn{max-width:280px;margin:8px auto 0}
+.onb .feat{display:grid;gap:8px;max-width:320px;margin:26px auto 0;text-align:left}
+.onb .feat div{display:flex;gap:10px;font-size:13px;align-items:baseline}
+.onb .feat b{color:var(--accent);flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+/* bookmark button */
+.bkm{background:none;border:1px solid var(--line);border-radius:7px;padding:2px 10px;font-size:15px;color:var(--muted);line-height:1.5}
+.bkm.on{color:var(--warn);border-color:var(--warn);font-weight:600}
+
+/* bookmark list */
+.mk{margin-bottom:10px;padding:0}
+.mk summary{padding:12px 14px;cursor:pointer;font-size:14px;line-height:1.6;list-style-position:outside}
+.mk .mtag{display:inline-block;font-size:11px;color:var(--accent);letter-spacing:.08em;margin-right:6px;font-weight:600}
+.mk .mbody{padding:0 14px 14px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.mk .mbody .expl{margin:8px 0 12px;color:var(--muted)}
+
+/* glossary */
+.gsearch{margin-bottom:14px}
+.gsearch input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:15px;font-family:inherit}
+.gcat{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:16px;margin:22px 0 8px;padding-left:10px;border-left:3px solid var(--accent);font-weight:600}
+.gitem{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin-bottom:8px}
+.gitem dt{font-weight:600;font-size:14px;margin:0}
+.gitem dt .gtag{font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:1px 7px;border-radius:99px;margin-left:8px;vertical-align:1px}
+.gtag.a{background:var(--debit-soft);color:var(--debit)}
+.gtag.l{background:var(--credit-soft);color:var(--credit)}
+.gtag.o{background:var(--surface2);color:var(--muted)}
+.gitem dd{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
+
+/* data transfer */
+textarea.xfer{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--ink);font-size:12px;font-family:ui-monospace,Consolas,monospace;resize:vertical;word-break:break-all}
+.btnrow2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow2 .btn{flex:1;padding:10px 8px;font-size:13px;white-space:nowrap}
+.linklike{background:none;border:none;color:var(--accent);text-decoration:underline;font-size:13px;padding:8px;margin-top:14px}
+
+/* settings */
+.settings .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
+.settings .row .lbl{font-size:14px}
+.settings .row .lbl small{display:block;color:var(--muted);font-size:11.5px}
+.settings input[type=date]{padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-family:inherit}
+.danger{color:var(--bad)}
+</style>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E6B4F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="簿記3級">
+</head>
+<body>
+
+<div id="app"></div>
+<script>
+"use strict";
+/* ---------- utilities ---------- */
+const $=(s,el=document)=>el.querySelector(s);
+const KEY="boki14_v1";
+const yen=n=>"¥"+Number(n).toLocaleString("ja-JP");
+const num=n=>Number(n).toLocaleString("ja-JP");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let S=load();
+function blank(){return {start:null,days:{},wrong:{},marks:{}};}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==="object")return Object.assign(blank(),d);}catch(e){}return blank();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function encodeState(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))));}
+function doImport(code){
+  try{
+    const obj=JSON.parse(decodeURIComponent(escape(atob(String(code).trim()))));
+    if(!obj||typeof obj!=="object"||typeof obj.days!=="object")throw 0;
+    S=Object.assign(blank(),obj);save();
+    alert("データを復元しました!");go({name:"home"});
+  }catch(e){alert("コードを読み取れませんでした。コード全体をコピーできているか確認してください。");}
+}
+function dayState(d){if(!S.days[d])S.days[d]={lesson:false,best:null};return S.days[d];}
+function fmtDate(dt){const w=["日","月","火","水","木","金","土"];return (dt.getMonth()+1)+"/"+dt.getDate()+"("+w[dt.getDay()]+")";}
+function dateOfDay(d){const st=new Date(S.start+"T00:00:00");st.setDate(st.getDate()+(d-1));return st;}
+function todayDay(){
+  if(!S.start)return 1;
+  const st=new Date(S.start+"T00:00:00");const now=new Date();now.setHours(0,0,0,0);
+  const diff=Math.floor((now-st)/86400000)+1;
+  return Math.max(1,Math.min(14,diff));
+}
+function schedulePassed(){
+  const st=new Date(S.start+"T00:00:00");const now=new Date();now.setHours(0,0,0,0);
+  return Math.floor((now-st)/86400000)+1>14;
+}
+
+/* ---------- journal example table for lessons ---------- */
+function ex(dr,cr){
+  const row=(a)=>a.map(x=>esc(x[0])+"　"+num(x[1])).join("<br>");
+  return '<div class="tablewrap"><table class="jt"><tr><th class="dh">借方</th><th class="ch">貸方</th></tr><tr><td>'+row(dr)+'</td><td>'+row(cr)+'</td></tr></table></div>';
+}
+
+/* ---------- curriculum data ---------- */
+const DAYS=[
+/* ===== Day 1 ===== */
+{t:"簿記のきほん",s:"5つの要素と仕訳のルール",
+lesson:`
+<h3>簿記とは</h3>
+<p>簿記は、会社のお金やモノの動き(取引)を帳簿に記録するルールです。簿記3級では、すべての取引を<b>「仕訳(しわけ)」</b>という形式で記録します。仕訳さえマスターすれば試験の約7割は解けます。</p>
+<h3>5つの要素</h3>
+<p>すべての勘定科目(記録に使う名前)は、次の5グループのどれかに属します。</p>
+<ul>
+<li><b>資産</b> … 会社の財産。例: 現金、普通預金、売掛金、備品、建物、土地</li>
+<li><b>負債</b> … あとで支払う義務。例: 買掛金、借入金、未払金</li>
+<li><b>資本(純資産)</b> … 株主からの元手と儲けの蓄積。例: 資本金、繰越利益剰余金</li>
+<li><b>収益</b> … 儲けの原因。例: 売上、受取手数料、受取利息</li>
+<li><b>費用</b> … 儲けを得るための犠牲。例: 仕入、給料、支払家賃、支払利息</li>
+</ul>
+<h3>仕訳のルール — 左が借方、右が貸方</h3>
+<p>仕訳は、取引を<span class="dr">借方(かりかた・左側)</span>と<span class="cr">貸方(かしかた・右側)</span>に分けて記録します。意味は考えず「左」「右」の呼び名だと割り切ってOKです。</p>
+<div class="point"><b>増えたらどっち?</b><br>
+・資産が増えたら<span class="dr">借方(左)</span>、減ったら<span class="cr">貸方(右)</span><br>
+・負債・資本が増えたら<span class="cr">貸方(右)</span>、減ったら<span class="dr">借方(左)</span><br>
+・収益が発生したら<span class="cr">貸方(右)</span><br>
+・費用が発生したら<span class="dr">借方(左)</span></div>
+<p>例: 銀行から現金¥100,000を借りた。→ 現金(資産)が増え、借入金(負債)が増えた。</p>
+${ex([["現金",100000]],[["借入金",100000]])}
+<p>例: 給料¥200,000を現金で払った。→ 給料(費用)が発生し、現金(資産)が減った。</p>
+${ex([["給料",200000]],[["現金",200000]])}
+<div class="point"><b>鉄則</b>: 借方の合計金額と貸方の合計金額は必ず一致します(貸借平均の原理)。</div>
+`,
+pool:["現金","普通預金","備品","貸付金","借入金","資本金","売上","受取手数料","仕入","給料","支払利息"],
+qs:[
+{m:1,q:"次のうち「資産」に分類される勘定科目はどれ?",ch:["現金","借入金","資本金","売上"],a:0,e:"現金は会社の財産なので資産。借入金は負債、資本金は資本、売上は収益です。"},
+{m:1,q:"次のうち「負債」に分類される勘定科目はどれ?",ch:["売掛金","買掛金","建物","受取利息"],a:1,e:"買掛金は「あとで代金を支払う義務」なので負債。売掛金は逆に「あとで受け取る権利」で資産です。"},
+{m:1,q:"次のうち「費用」に分類される勘定科目はどれ?",ch:["資本金","前受金","給料","売上"],a:2,e:"給料は儲けを得るための犠牲=費用です。"},
+{m:1,q:"資産が増加したとき、仕訳ではどちら側に記入する?",ch:["借方(左側)","貸方(右側)","どちらでもよい","増加は記入しない"],a:0,e:"資産の増加は借方(左)。「現金が増えたら左」とまず覚えましょう。"},
+{m:1,q:"収益が発生したとき、仕訳ではどちら側に記入する?",ch:["借方(左側)","貸方(右側)","両方に記入する","記入しない"],a:1,e:"収益の発生は貸方(右)。費用の発生は借方(左)とセットで覚えます。"},
+{j:1,q:"銀行から現金¥100,000を借り入れた。",d:[["現金",100000]],c:[["借入金",100000]],e:"現金(資産)の増加は借方、借入金(負債)の増加は貸方です。"},
+{j:1,q:"事務用の備品¥80,000を購入し、代金は現金で支払った。",d:[["備品",80000]],c:[["現金",80000]],e:"備品(資産)が増えて借方、現金(資産)が減って貸方です。"},
+{j:1,q:"取引先から手数料¥5,000を現金で受け取った。",d:[["現金",5000]],c:[["受取手数料",5000]],e:"現金(資産)の増加が借方、受取手数料(収益)の発生が貸方です。"},
+{j:1,q:"従業員に給料¥200,000を現金で支払った。",d:[["給料",200000]],c:[["現金",200000]],e:"給料(費用)の発生は借方、現金(資産)の減少は貸方です。"},
+{j:1,q:"会社の設立にあたり株式を発行し、株主から現金¥500,000の出資を受けた。払込金額は全額を資本金とする。",d:[["現金",500000]],c:[["資本金",500000]],e:"現金(資産)の増加が借方、資本金(資本)の増加が貸方です。"}
+]},
+/* ===== Day 2 ===== */
+{t:"商品売買",s:"三分法・掛け取引・返品・諸掛り",
+lesson:`
+<h3>三分法</h3>
+<p>商品売買は<b>仕入(費用)・売上(収益)・繰越商品(資産)</b>の3つの勘定で記録します。これを三分法といいます。買ったら「仕入」、売ったら「売上」、期末に残った在庫が「繰越商品」です。</p>
+<h3>掛け取引</h3>
+<p>「代金は後日」という取引を掛け取引といいます。</p>
+<ul>
+<li>掛けで<b>仕入れた</b> → あとで払う義務 = <b>買掛金(負債)</b></li>
+<li>掛けで<b>売った</b> → あとで受け取る権利 = <b>売掛金(資産)</b></li>
+</ul>
+${ex([["仕入",30000]],[["買掛金",30000]])}
+${ex([["売掛金",45000]],[["売上",45000]])}
+<h3>返品</h3>
+<p>返品は、もとの仕訳の<b>逆仕訳</b>で取り消します。掛け仕入の返品なら「買掛金 ×× / 仕入 ××」です。</p>
+<h3>諸掛り(しょがかり) — 送料などの扱い</h3>
+<div class="point"><b>ここが頻出!</b><br>
+・<b>仕入諸掛り</b>(引取運賃など): <b>仕入の金額に含める</b><br>
+・<b>売上諸掛り</b>(発送費): <b>発送費(費用)</b>として別に計上する</div>
+${ex([["仕入",62000]],[["現金",62000]])}
+<p>↑ 商品¥60,000+引取運賃¥2,000を現金払いした例。運賃も仕入に含めます。</p>
+<h3>クレジット売掛金</h3>
+<p>クレジットカード払いで売り上げたときは<b>クレジット売掛金(資産)</b>を使い、信販会社への手数料は<b>支払手数料(費用)</b>で処理します。</p>
+${ex([["クレジット売掛金",98000],["支払手数料",2000]],[["売上",100000]])}
+`,
+pool:["現金","普通預金","売掛金","クレジット売掛金","繰越商品","買掛金","仕入","売上","発送費","支払手数料"],
+qs:[
+{j:1,q:"商品¥30,000を仕入れ、代金は掛けとした。",d:[["仕入",30000]],c:[["買掛金",30000]],e:"掛け仕入は「仕入/買掛金」。買掛金は負債の増加なので貸方です。"},
+{j:1,q:"商品を¥45,000で売り上げ、代金は掛けとした。",d:[["売掛金",45000]],c:[["売上",45000]],e:"掛け売上は「売掛金/売上」。売掛金は資産の増加なので借方です。"},
+{j:1,q:"先に掛けで仕入れた商品のうち¥3,000を品違いのため返品した。",d:[["買掛金",3000]],c:[["仕入",3000]],e:"返品は仕入時の逆仕訳。買掛金を減らし、仕入を取り消します。"},
+{j:1,q:"商品¥60,000を仕入れ、引取運賃¥2,000とともに現金で支払った。",d:[["仕入",62000]],c:[["現金",62000]],e:"仕入諸掛り(引取運賃)は仕入の金額に含めます。仕入は62,000円です。"},
+{j:1,q:"商品を¥80,000で売り上げ、代金は掛けとした。なお、当社負担の発送費¥1,500を現金で支払った。",d:[["売掛金",80000],["発送費",1500]],c:[["売上",80000],["現金",1500]],e:"売上諸掛りは発送費(費用)として別建てで計上します。仕入諸掛りとの違いに注意。"},
+{j:1,q:"買掛金¥30,000を現金で支払った。",d:[["買掛金",30000]],c:[["現金",30000]],e:"負債(買掛金)の減少は借方、資産(現金)の減少は貸方です。"},
+{j:1,q:"売掛金¥45,000が普通預金口座に振り込まれた。",d:[["普通預金",45000]],c:[["売掛金",45000]],e:"普通預金(資産)が増え、売掛金(資産)が減ります。"},
+{j:1,q:"商品¥100,000をクレジット払いの条件で販売した。信販会社への手数料(販売代金の2%)は販売時に計上する。",d:[["クレジット売掛金",98000],["支払手数料",2000]],c:[["売上",100000]],e:"手数料100,000×2%=2,000を支払手数料に、残り98,000をクレジット売掛金にします。"},
+{m:1,q:"三分法で商品売買の記帳に使う勘定科目の組み合わせはどれ?",ch:["商品・売上・利益","仕入・売上・繰越商品","仕入・売上・現金","商品・売掛金・買掛金"],a:1,e:"三分法は仕入(費用)・売上(収益)・繰越商品(資産)の3勘定を使います。"},
+{m:1,q:"掛けで売り上げた商品¥5,000が返品されたときの仕訳はどれ?",ch:["(借)売上 5,000 (貸)売掛金 5,000","(借)売掛金 5,000 (貸)売上 5,000","(借)仕入 5,000 (貸)買掛金 5,000","(借)買掛金 5,000 (貸)仕入 5,000"],a:0,e:"売上時(売掛金/売上)の逆仕訳で、売上と売掛金を取り消します。"}
+]},
+/* ===== Day 3 ===== */
+{t:"現金・預金",s:"現金過不足・当座預金・小口現金",
+lesson:`
+<h3>簿記上の「現金」</h3>
+<p>簿記の現金は、お札や硬貨だけではありません。<b>すぐに換金できるもの</b>も現金として扱います。</p>
+<ul>
+<li>通貨(紙幣・硬貨)</li>
+<li><b>他人振出しの小切手</b>(受け取ったらすぐ銀行でお金にできる)</li>
+<li>普通為替証書・送金小切手</li>
+</ul>
+<div class="point"><b>ひっかけ注意</b>: <b>自分が振り出した小切手</b>は現金ではなく「当座預金」で処理します。</div>
+<h3>現金過不足</h3>
+<p>帳簿の現金残高と実際の有高が合わないとき、差額を一時的に<b>現金過不足</b>勘定に入れ、帳簿を実際有高に合わせます。原因が判明したら正しい科目に振り替え、決算まで原因不明なら<b>雑損(費用)</b>または<b>雑益(収益)</b>にします。</p>
+${ex([["現金過不足",2000]],[["現金",2000]])}
+<p>↑ 実際有高が帳簿より¥2,000少なかった例。</p>
+<h3>当座預金</h3>
+<p>当座預金は小切手で支払うための口座です(利息なし)。小切手を<b>振り出したら当座預金の減少</b>です。銀行と当座借越契約を結んでいれば、残高を超えても限度額まで支払えます。3級では残高を超えてもそのまま当座預金勘定の貸方に記入し、決算で貸方残高を<b>当座借越(負債)</b>に振り替えます(Day10で学習)。</p>
+<h3>小口現金</h3>
+<p>日々の細かい支払い用に、係へ小口現金を前渡しする制度(定額資金前渡制=インプレスト・システム)。週末や月末に係から支払報告を受けたら費用を計上します。</p>
+${ex([["旅費交通費",3000],["消耗品費",2500]],[["小口現金",5500]])}
+`,
+pool:["現金","当座預金","普通預金","小口現金","現金過不足","売上","買掛金","通信費","旅費交通費","消耗品費","雑損","雑益"],
+qs:[
+{m:1,q:"簿記上「現金」として扱われないものはどれ?",ch:["紙幣・硬貨","他人振出しの小切手","普通為替証書","自己振出しの小切手"],a:3,e:"自己振出しの小切手は当座預金で処理します。他人振出しの小切手は現金です。"},
+{j:1,q:"現金の実際有高を調べたところ、帳簿残高より¥2,000不足していた。",d:[["現金過不足",2000]],c:[["現金",2000]],e:"帳簿を実際有高に合わせて現金を減らし、差額を現金過不足で受けます。"},
+{j:1,q:"先に計上した現金不足額¥2,000のうち、¥1,500は通信費の記帳漏れであることが判明した。",d:[["通信費",1500]],c:[["現金過不足",1500]],e:"原因判明分を現金過不足から正しい科目(通信費)へ振り替えます。"},
+{j:1,q:"商品¥50,000を売り上げ、代金として先方振出しの小切手を受け取った。",d:[["現金",50000]],c:[["売上",50000]],e:"他人振出しの小切手は「現金」で処理します。"},
+{j:1,q:"銀行と当座取引契約を結んで当座預金口座を開設し、現金¥300,000を預け入れた。",d:[["当座預金",300000]],c:[["現金",300000]],e:"当座預金(資産)が増え、現金(資産)が減ります。"},
+{j:1,q:"買掛金¥40,000について、小切手を振り出して支払った。",d:[["買掛金",40000]],c:[["当座預金",40000]],e:"小切手の振出しは当座預金の減少です。"},
+{j:1,q:"当座預金残高が¥30,000のとき、買掛金¥50,000を小切手を振り出して支払った。なお、銀行と借越限度額¥200,000の当座借越契約を結んでいる。",d:[["買掛金",50000]],c:[["当座預金",50000]],e:"当座借越契約があれば残高を超えても支払えます。期中は超過分もそのまま当座預金の貸方に記入します。"},
+{j:1,q:"定額資金前渡制を採用し、小口現金係に小切手¥20,000を振り出して前渡しした。",d:[["小口現金",20000]],c:[["当座預金",20000]],e:"小口現金(資産)が増え、小切手の振出しで当座預金が減ります。"},
+{j:1,q:"小口現金係から、旅費交通費¥3,000と消耗品費¥2,500を支払った旨の報告を受けた(補給は後日)。",d:[["旅費交通費",3000],["消耗品費",2500]],c:[["小口現金",5500]],e:"報告を受けた時点で費用を計上し、小口現金を減らします。"},
+{m:1,q:"決算日において現金過不足勘定が借方残高¥1,000(原因不明)のままである。決算で行う仕訳はどれ?",ch:["(借)雑損 1,000 (貸)現金過不足 1,000","(借)現金過不足 1,000 (貸)雑益 1,000","(借)現金 1,000 (貸)雑益 1,000","(借)雑損 1,000 (貸)現金 1,000"],a:0,e:"借方残高(=現金が足りなかった)で原因不明なら雑損に振り替えます。"}
+]},
+/* ===== Day 4 ===== */
+{t:"手形・電子記録債権・貸付金",s:"約束手形と利息の計算",
+lesson:`
+<h3>約束手形</h3>
+<p>約束手形は「期日にお金を払います」という証券です。3級では約束手形のみ出題されます。</p>
+<ul>
+<li>手形を<b>振り出した(支払う側)</b> → <b>支払手形(負債)</b></li>
+<li>手形を<b>受け取った(もらう側)</b> → <b>受取手形(資産)</b></li>
+</ul>
+${ex([["仕入",70000]],[["支払手形",70000]])}
+<p>満期日に決済されたら、受取手形・支払手形を減らします。</p>
+${ex([["当座預金",90000]],[["受取手形",90000]])}
+<h3>電子記録債権・債務</h3>
+<p>手形の電子版です。発生記録が行われたら、売掛金→<b>電子記録債権(資産)</b>、買掛金→<b>電子記録債務(負債)</b>に振り替えます。決済されたらそれぞれ減らします。</p>
+${ex([["電子記録債権",60000]],[["売掛金",60000]])}
+<h3>貸付金・借入金と利息</h3>
+<p>お金を貸したら<b>貸付金(資産)</b>、借りたら<b>借入金(負債)</b>。利息は貸す側が<b>受取利息(収益)</b>、借りる側が<b>支払利息(費用)</b>です。手形を受け取って貸し付けた場合は<b>手形貸付金</b>を使います。</p>
+<div class="point"><b>利息の月割計算</b>: 利息 = 元本 × 年利率 × 月数/12<br>例: ¥500,000を年利3%で8か月 → 500,000×3%×8/12 = ¥10,000</div>
+`,
+pool:["現金","当座預金","普通預金","受取手形","支払手形","電子記録債権","電子記録債務","売掛金","買掛金","貸付金","手形貸付金","借入金","受取利息","支払利息","仕入"],
+qs:[
+{j:1,q:"商品¥70,000を仕入れ、代金として約束手形を振り出した。",d:[["仕入",70000]],c:[["支払手形",70000]],e:"手形の振出し(支払う約束)は支払手形(負債)の増加です。"},
+{j:1,q:"売掛金¥90,000の回収として、得意先振出しの約束手形を受け取った。",d:[["受取手形",90000]],c:[["売掛金",90000]],e:"手形を受け取ったら受取手形(資産)。売掛金と入れ替わります。"},
+{j:1,q:"かねて受け取っていた約束手形¥90,000が満期日となり、当座預金口座に入金された。",d:[["当座預金",90000]],c:[["受取手形",90000]],e:"満期決済で受取手形(資産)が減り、当座預金が増えます。"},
+{j:1,q:"かねて振り出していた約束手形¥70,000が満期日となり、当座預金口座から支払われた。",d:[["支払手形",70000]],c:[["当座預金",70000]],e:"支払手形(負債)の減少は借方です。"},
+{j:1,q:"売掛金¥60,000について、電子記録債権の発生記録が行われた。",d:[["電子記録債権",60000]],c:[["売掛金",60000]],e:"売掛金が電子記録債権(資産)に置き換わります。"},
+{j:1,q:"買掛金¥50,000について、取引銀行を通じて電子記録債務の発生記録の請求を受け、これを承諾した。",d:[["買掛金",50000]],c:[["電子記録債務",50000]],e:"買掛金が電子記録債務(負債)に置き換わります。"},
+{j:1,q:"電子記録債権¥60,000の支払期日が到来し、普通預金口座に入金された。",d:[["普通預金",60000]],c:[["電子記録債権",60000]],e:"決済により電子記録債権(資産)が減少します。"},
+{j:1,q:"取引先に現金¥200,000を貸し付け、借用証書を受け取った。",d:[["貸付金",200000]],c:[["現金",200000]],e:"借用証書による貸付けは貸付金(資産)です。手形を受け取った場合は手形貸付金になります。"},
+{j:1,q:"貸付金¥200,000の返済を受け、利息¥4,000とともに普通預金口座に入金された。",d:[["普通預金",204000]],c:[["貸付金",200000],["受取利息",4000]],e:"元本と利息を分けて処理します。利息は受取利息(収益)です。"},
+{j:1,q:"銀行から¥500,000を期間8か月、年利率3%で借り入れ、利息を差し引かれた残額が普通預金口座に入金された。",d:[["普通預金",490000],["支払利息",10000]],c:[["借入金",500000]],e:"利息=500,000×3%×8/12=10,000。手取りは490,000ですが、借入金は500,000で計上します。"}
+]},
+/* ===== Day 5 ===== */
+{t:"その他の債権・債務",s:"前払金・仮払金・預り金など",
+lesson:`
+<h3>前払金・前受金 — 商品の内金・手付金</h3>
+<ul>
+<li>商品の代金を<b>先に払った</b> → <b>前払金(資産)</b>(商品を受け取る権利)</li>
+<li>商品の代金を<b>先に受け取った</b> → <b>前受金(負債)</b>(商品を渡す義務)</li>
+</ul>
+${ex([["仕入",50000]],[["前払金",10000],["買掛金",40000]])}
+<p>↑ 内金¥10,000を払っていた商品¥50,000を受け取り、残りは掛けにした例。</p>
+<h3>未収入金・未払金 — 商品以外の後日決済</h3>
+<div class="point"><b>使い分け</b>: 商品の売買なら売掛金・買掛金。<b>商品以外</b>(備品・土地など)の売買なら<b>未収入金(資産)・未払金(負債)</b>。</div>
+<h3>仮払金・仮受金 — 内容や金額が未確定</h3>
+<ul>
+<li>出張旅費の概算払いなど、内容・金額が確定していない支出 → <b>仮払金(資産)</b></li>
+<li>内容不明の入金 → <b>仮受金(負債)</b>。判明したら正しい科目へ振替</li>
+</ul>
+<h3>立替金・預り金</h3>
+<p>従業員の負担分を会社が立て替えたら<b>立替金(資産)</b>。給料から天引きした源泉所得税などは<b>所得税預り金(負債)</b>で、後日税務署へ納付します。</p>
+${ex([["給料",250000]],[["所得税預り金",15000],["普通預金",235000]])}
+<h3>受取商品券・差入保証金</h3>
+<p>自治体などが発行した商品券を受け取ったら<b>受取商品券(資産)</b>。店舗を借りる際の敷金・保証金は<b>差入保証金(資産)</b>です(退去時に返ってくる権利)。</p>
+`,
+pool:["現金","普通預金","当座預金","前払金","前受金","未収入金","未払金","仮払金","仮受金","立替金","所得税預り金","受取商品券","差入保証金","仕入","売上","買掛金","売掛金","備品","土地","給料","支払手数料","支払家賃"],
+qs:[
+{j:1,q:"商品¥50,000を注文し、内金として¥10,000を現金で支払った。",d:[["前払金",10000]],c:[["現金",10000]],e:"商品代金の前払いは前払金(資産)です。まだ仕入にはなりません。"},
+{j:1,q:"注文していた商品¥50,000を受け取り、代金のうち¥10,000は注文時に支払った内金と相殺し、残額は掛けとした。",d:[["仕入",50000]],c:[["前払金",10000],["買掛金",40000]],e:"商品受取り時に仕入を計上し、前払金を取り崩して残額を買掛金にします。"},
+{j:1,q:"商品¥60,000の注文を受け、手付金として¥20,000が普通預金口座に振り込まれた。",d:[["普通預金",20000]],c:[["前受金",20000]],e:"商品を渡す前に受け取った代金は前受金(負債)です。"},
+{j:1,q:"所有する土地(帳簿価額¥300,000)を¥300,000で売却し、代金は月末に受け取ることにした。",d:[["未収入金",300000]],c:[["土地",300000]],e:"商品以外(土地)の売却代金の未回収分は、売掛金ではなく未収入金を使います。"},
+{j:1,q:"事務用のパソコン¥150,000を購入し、代金は月末に支払うことにした。",d:[["備品",150000]],c:[["未払金",150000]],e:"商品以外(備品)の購入代金の未払い分は、買掛金ではなく未払金を使います。"},
+{j:1,q:"従業員の出張にあたり、旅費の概算額¥30,000を現金で前渡しした。",d:[["仮払金",30000]],c:[["現金",30000]],e:"内容・金額が未確定の支出は仮払金(資産)で処理します。"},
+{j:1,q:"出張中の従業員から¥50,000が普通預金口座に振り込まれたが、その内容は不明である。",d:[["普通預金",50000]],c:[["仮受金",50000]],e:"内容不明の入金は仮受金(負債)で処理します。"},
+{j:1,q:"先の内容不明の入金¥50,000は、得意先からの売掛金の回収であることが判明した。",d:[["仮受金",50000]],c:[["売掛金",50000]],e:"内容が判明したら仮受金を取り崩し、正しい科目(売掛金の減少)へ振り替えます。"},
+{j:1,q:"給料¥250,000の支払いにあたり、所得税の源泉徴収額¥15,000を差し引き、残額を普通預金口座から振り込んだ。",d:[["給料",250000]],c:[["所得税預り金",15000],["普通預金",235000]],e:"給料は総額で費用計上し、天引き分は所得税預り金(負債)にします。"},
+{j:1,q:"商品¥25,000を売り上げ、代金として自治体発行の商品券を受け取った。",d:[["受取商品券",25000]],c:[["売上",25000]],e:"商品券は後日換金できる権利なので受取商品券(資産)です。"},
+{j:1,q:"店舗の賃借にあたり、敷金¥100,000、不動産会社への仲介手数料¥50,000、1か月分の家賃¥50,000を普通預金口座から支払った。",d:[["差入保証金",100000],["支払手数料",50000],["支払家賃",50000]],c:[["普通預金",200000]],e:"敷金は返還される権利なので差入保証金(資産)、仲介手数料と家賃は費用です。"}
+]},
+/* ===== Day 6 ===== */
+{t:"固定資産",s:"取得・減価償却・売却",
+lesson:`
+<h3>固定資産の取得</h3>
+<p>建物・備品・車両運搬具・土地などが有形固定資産です。<b>購入代価に付随費用(仲介手数料・引取運賃・据付費・整地費用など)を加えた額</b>が取得原価になります。</p>
+${ex([["建物",2060000]],[["当座預金",2060000]])}
+<p>↑ 建物¥2,000,000+仲介手数料¥60,000の例。</p>
+<h3>減価償却(定額法・間接法)</h3>
+<p>固定資産の価値の減少を毎期費用にする手続きです。3級は<b>定額法</b>のみ。</p>
+<div class="point"><b>年間の減価償却費 = (取得原価 − 残存価額) ÷ 耐用年数</b><br>期中に取得したら<b>月割り</b>: 年間額 × 使用月数/12</div>
+<p>記帳は<b>間接法</b>: 固定資産を直接減らさず、<b>減価償却累計額</b>(資産のマイナスを表す勘定)に貯めます。</p>
+${ex([["減価償却費",40000]],[["備品減価償却累計額",40000]])}
+<h3>売却</h3>
+<p>売却時は ①固定資産(取得原価)を貸方で減らす ②累計額を借方で減らす ③売却価額との差額を<b>固定資産売却損/売却益</b>にします。</p>
+${ex([["未収入金",130000],["備品減価償却累計額",240000],["固定資産売却損",30000]],[["備品",400000]])}
+<p>↑ 取得原価¥400,000・累計額¥240,000(帳簿価額¥160,000)の備品を¥130,000で売却した例。帳簿価額より安く売ったので売却損です。</p>
+<h3>資本的支出と収益的支出</h3>
+<ul>
+<li><b>資本的支出</b>(改良・価値を高める) → 固定資産の取得原価に加える</li>
+<li><b>収益的支出</b>(修繕・現状維持) → <b>修繕費(費用)</b></li>
+</ul>
+`,
+pool:["現金","当座預金","普通預金","建物","備品","土地","車両運搬具","未収入金","未払金","減価償却費","備品減価償却累計額","車両運搬具減価償却累計額","固定資産売却損","固定資産売却益","修繕費"],
+qs:[
+{j:1,q:"営業用の建物¥2,000,000を購入し、仲介手数料¥60,000とともに小切手を振り出して支払った。",d:[["建物",2060000]],c:[["当座預金",2060000]],e:"付随費用(仲介手数料)は取得原価に含めます。建物は2,060,000円です。"},
+{j:1,q:"土地¥1,000,000を購入し、整地費用¥50,000とともに普通預金口座から支払った。",d:[["土地",1050000]],c:[["普通預金",1050000]],e:"整地費用も付随費用として土地の取得原価に含めます。"},
+{j:1,q:"決算(年1回)につき、期首に取得した備品(取得原価¥240,000、耐用年数6年、残存価額ゼロ)について定額法・間接法で減価償却を行う。",d:[["減価償却費",40000]],c:[["備品減価償却累計額",40000]],e:"240,000÷6年=40,000。間接法では累計額勘定の貸方に記入します。"},
+{j:1,q:"決算(会計期間は4月1日〜3月31日)につき、当期の12月1日に取得した車両運搬具(取得原価¥1,800,000、耐用年数6年、残存価額ゼロ)について定額法・間接法で月割計算により減価償却を行う。",d:[["減価償却費",100000]],c:[["車両運搬具減価償却累計額",100000]],e:"年間300,000×4か月(12月〜3月)/12=100,000。期中取得は月割りです。"},
+{j:1,q:"期首に、備品(取得原価¥400,000、減価償却累計額¥240,000)を¥130,000で売却し、代金は月末に受け取ることにした。",d:[["未収入金",130000],["備品減価償却累計額",240000],["固定資産売却損",30000]],c:[["備品",400000]],e:"帳簿価額160,000の備品を130,000で売却したので売却損30,000。代金は商品以外なので未収入金です。"},
+{j:1,q:"期首に、土地(帳簿価額¥800,000)を¥900,000で売却し、代金は普通預金口座に振り込まれた。",d:[["普通預金",900000]],c:[["土地",800000],["固定資産売却益",100000]],e:"帳簿価額より高く売れたので差額100,000は固定資産売却益(収益)です。"},
+{j:1,q:"建物について、改良のための支出(資本的支出)¥500,000と定期修繕のための支出(収益的支出)¥100,000を、小切手を振り出して支払った。",d:[["建物",500000],["修繕費",100000]],c:[["当座預金",600000]],e:"資本的支出は建物に加算、収益的支出は修繕費(費用)です。"},
+{j:1,q:"事務用のデスクセット¥90,000を購入し、据付費¥5,000とともに代金は月末に支払うことにした。",d:[["備品",95000]],c:[["未払金",95000]],e:"据付費も取得原価に含めます。商品以外の未払いなので未払金です。"},
+{m:1,q:"減価償却累計額はどのような性質の勘定?",ch:["負債の勘定","費用の勘定","資産の評価勘定(資産から控除する形で表示)","収益の勘定"],a:2,e:"減価償却累計額は資産のマイナスを表す評価勘定で、貸借対照表では固定資産から控除する形で表示します。"},
+{m:1,q:"定額法による年間の減価償却費の計算式として正しいものはどれ?",ch:["(取得原価−残存価額)÷耐用年数","取得原価×耐用年数","(取得原価+付随費用)×償却率÷2","売却価額−帳簿価額"],a:0,e:"定額法は(取得原価−残存価額)÷耐用年数。3級は残存価額ゼロの出題がほとんどです。"}
+]},
+/* ===== Day 7 ===== */
+{t:"仕訳 総合演習 Ⅰ",s:"1週目の総まとめ・第1問対策",
+lesson:`
+<h3>ネット試験・第1問の攻略法</h3>
+<p>第1問は<b>仕訳問題が15問、配点45点</b>(1問3点)。ここで13問以上正解できれば合格が大きく近づきます。目標時間は15〜20分です。</p>
+<ul>
+<li>勘定科目は<b>プルダウンから選択</b>、金額はテンキーで入力(このアプリと同じ形式)</li>
+<li>問題文の「掛け」「小切手を振り出して」「月末に支払う」などの<b>決済ワード</b>にマークを付ける感覚で読む</li>
+<li>金額の計算(利息の月割・手数料率など)は焦らず筆算</li>
+<li>わからない問題は飛ばして最後に戻る</li>
+</ul>
+<div class="point"><b>決済ワード早見表</b><br>
+・掛け → 売掛金/買掛金<br>
+・小切手を振り出した → 当座預金の減少<br>
+・他人振出しの小切手を受け取った → 現金の増加<br>
+・約束手形 → 受取手形/支払手形<br>
+・商品以外の後日払い/後日受取り → 未払金/未収入金<br>
+・内金・手付金 → 前払金/前受金</div>
+<p>今日はここまでの6日間の内容を混ぜた15問に挑戦します。本番と同じ気持ちで、30分以内を目安にどうぞ。</p>
+`,
+pool:["現金","当座預金","普通預金","小口現金","現金過不足","売掛金","クレジット売掛金","買掛金","受取手形","支払手形","電子記録債権","電子記録債務","貸付金","借入金","前払金","前受金","未収入金","未払金","仮払金","仮受金","立替金","所得税預り金","受取商品券","差入保証金","備品","建物","土地","車両運搬具","減価償却費","備品減価償却累計額","固定資産売却損","固定資産売却益","仕入","売上","発送費","支払手数料","給料","旅費交通費","受取利息","支払利息","修繕費"],
+qs:[
+{j:1,q:"商品¥40,000を仕入れ、代金のうち¥10,000は現金で支払い、残額は掛けとした。",d:[["仕入",40000]],c:[["現金",10000],["買掛金",30000]],e:"支払いを現金と買掛金に分けます。借方は仕入40,000のみです。"},
+{j:1,q:"商品を¥65,000で売り上げ、代金のうち¥20,000は自治体発行の商品券で受け取り、残額は現金で受け取った。",d:[["受取商品券",20000],["現金",45000]],c:[["売上",65000]],e:"商品券は受取商品券(資産)、残額は現金です。"},
+{j:1,q:"事務所の今月分の家賃¥80,000を普通預金口座から支払った。",d:[["支払家賃",80000]],c:[["普通預金",80000]],e:"家賃は支払家賃(費用)です。"},
+{j:1,q:"売掛金¥35,000について、電子記録債権の発生記録が行われた。",d:[["電子記録債権",35000]],c:[["売掛金",35000]],e:"売掛金から電子記録債権への振替えです。"},
+{j:1,q:"出張から戻った従業員が旅費を精算し、概算払いしていた¥30,000のうち、旅費交通費は¥27,000で、残額¥3,000は現金で返金を受けた。",d:[["旅費交通費",27000],["現金",3000]],c:[["仮払金",30000]],e:"仮払金30,000を取り崩し、確定した費用27,000と返金3,000に振り分けます。"},
+{j:1,q:"営業用の備品¥200,000を購入し、引取運賃¥3,000を含めた代金は翌月末に支払うことにした。",d:[["備品",203000]],c:[["未払金",203000]],e:"引取運賃は取得原価に含め、商品以外の後日払いは未払金です。"},
+{j:1,q:"現金の実際有高を調べたところ、帳簿残高より¥4,000多かった。",d:[["現金",4000]],c:[["現金過不足",4000]],e:"実際が多い場合は現金を増やし、貸方を現金過不足にします。"},
+{j:1,q:"借入金¥300,000を利息¥6,000とともに当座預金口座から返済した。",d:[["借入金",300000],["支払利息",6000]],c:[["当座預金",306000]],e:"元本の返済(負債の減少)と支払利息(費用)を分けて計上します。"},
+{j:1,q:"得意先から商品¥50,000の注文を受け、手付金として¥15,000を現金で受け取った。",d:[["現金",15000]],c:[["前受金",15000]],e:"商品を渡す前に受け取った手付金は前受金(負債)です。"},
+{j:1,q:"掛けで仕入れていた商品のうち¥5,000を品質不良のため返品した。",d:[["買掛金",5000]],c:[["仕入",5000]],e:"仕入返品は仕入時の逆仕訳です。"},
+{j:1,q:"買掛金¥45,000の支払いのため、約束手形を振り出した。",d:[["買掛金",45000]],c:[["支払手形",45000]],e:"買掛金が支払手形(負債)に置き換わります。"},
+{j:1,q:"従業員への給料¥180,000の支払いにあたり、所得税の源泉徴収額¥9,000と従業員への立替金¥6,000を差し引き、残額を現金で支給した。",d:[["給料",180000]],c:[["所得税預り金",9000],["立替金",6000],["現金",165000]],e:"給料は総額計上。源泉税は所得税預り金、立替分は立替金(資産)の回収です。"},
+{j:1,q:"土地(帳簿価額¥600,000)を¥580,000で売却し、代金は月末に受け取ることにした。",d:[["未収入金",580000],["固定資産売却損",20000]],c:[["土地",600000]],e:"帳簿価額より20,000安く売ったので固定資産売却損です。"},
+{j:1,q:"商品¥60,000をクレジット払いの条件で販売した。信販会社への手数料(販売代金の3%)は販売時に計上する。",d:[["クレジット売掛金",58200],["支払手数料",1800]],c:[["売上",60000]],e:"手数料60,000×3%=1,800。差額58,200がクレジット売掛金です。"},
+{j:1,q:"貸付金にかかる利息¥2,000を現金で受け取った。",d:[["現金",2000]],c:[["受取利息",2000]],e:"利息の受取りは受取利息(収益)です。"}
+]},
+/* ===== Day 8 ===== */
+{t:"税金・資本・訂正仕訳",s:"消費税・法人税・株式会社の資本",
+lesson:`
+<h3>費用になる税金 — 租税公課</h3>
+<p>固定資産税・収入印紙代などは<b>租税公課(費用)</b>で処理します。</p>
+<h3>法人税等</h3>
+<p>会社の利益にかかる税金は<b>法人税、住民税及び事業税(法人税等)</b>です。</p>
+<ul>
+<li>期中の<b>中間納付</b> → <b>仮払法人税等(資産)</b></li>
+<li><b>決算</b>で年税額が確定 → 法人税等を計上し、仮払分を差し引いた残りを<b>未払法人税等(負債)</b>に</li>
+</ul>
+${ex([["法人税等",700000]],[["仮払法人税等",300000],["未払法人税等",400000]])}
+<h3>消費税(税抜方式)</h3>
+<ul>
+<li>仕入時に払った消費税 → <b>仮払消費税(資産)</b></li>
+<li>売上時に預かった消費税 → <b>仮受消費税(負債)</b></li>
+<li>決算で相殺し、差額を<b>未払消費税(負債)</b>に</li>
+</ul>
+${ex([["仕入",100000],["仮払消費税",10000]],[["買掛金",110000]])}
+<div class="point"><b>税込価格からの逆算</b>: 税率10%なら、税込¥110,000 ÷ 1.1 = 本体¥100,000。</div>
+<h3>株式会社の資本</h3>
+<ul>
+<li>株式の発行 → 払込金額を<b>資本金</b>に(3級では全額資本金)</li>
+<li>決算の利益は<b>繰越利益剰余金</b>に蓄積(Day12で仕訳を学習)</li>
+<li>株主総会で配当を決議 → <b>未払配当金(負債)</b>を計上し、あわせて<b>利益準備金</b>を積み立てる</li>
+</ul>
+${ex([["繰越利益剰余金",220000]],[["未払配当金",200000],["利益準備金",20000]])}
+<h3>訂正仕訳</h3>
+<p>誤った仕訳を見つけたら、①誤った仕訳の逆仕訳 ②正しい仕訳、の2つを合成した仕訳で訂正します。</p>
+`,
+pool:["現金","当座預金","普通預金","売掛金","買掛金","仕入","売上","租税公課","仮払法人税等","法人税等","未払法人税等","仮払消費税","仮受消費税","未払消費税","資本金","繰越利益剰余金","未払配当金","利益準備金"],
+qs:[
+{j:1,q:"建物と土地にかかる固定資産税¥120,000を、納付書にもとづき現金で納付した。",d:[["租税公課",120000]],c:[["現金",120000]],e:"固定資産税は租税公課(費用)です。"},
+{j:1,q:"収入印紙¥10,000を購入し、代金は現金で支払った(印紙はただちに使用した)。",d:[["租税公課",10000]],c:[["現金",10000]],e:"収入印紙代も租税公課です。未使用分は決算で貯蔵品に振り替えます(Day10)。"},
+{j:1,q:"法人税等の中間申告を行い、¥300,000を普通預金口座から納付した。",d:[["仮払法人税等",300000]],c:[["普通預金",300000]],e:"中間納付は仮払法人税等(資産)で処理します。"},
+{j:1,q:"決算の結果、当期の法人税、住民税及び事業税が¥700,000と確定した。なお、中間納付額¥300,000がある。",d:[["法人税等",700000]],c:[["仮払法人税等",300000],["未払法人税等",400000]],e:"年税額を法人税等に計上し、仮払分を差し引いた400,000を未払法人税等にします。"},
+{j:1,q:"確定申告を行い、未払法人税等¥400,000を普通預金口座から納付した。",d:[["未払法人税等",400000]],c:[["普通預金",400000]],e:"未払法人税等(負債)の減少です。"},
+{j:1,q:"商品¥110,000(うち消費税¥10,000)を仕入れ、代金は掛けとした。消費税は税抜方式で記帳する。",d:[["仕入",100000],["仮払消費税",10000]],c:[["買掛金",110000]],e:"税抜方式では本体を仕入、消費税を仮払消費税(資産)に分けます。"},
+{j:1,q:"商品¥220,000(うち消費税¥20,000)を売り上げ、代金は掛けとした。消費税は税抜方式で記帳する。",d:[["売掛金",220000]],c:[["売上",200000],["仮受消費税",20000]],e:"預かった消費税は仮受消費税(負債)です。売上は本体の200,000。"},
+{j:1,q:"決算につき、消費税の納付額を計算した。仮受消費税は¥20,000、仮払消費税は¥10,000である(税抜方式)。",d:[["仮受消費税",20000]],c:[["仮払消費税",10000],["未払消費税",10000]],e:"仮受と仮払を相殺し、差額を未払消費税(負債)にします。"},
+{j:1,q:"増資のため株式100株を1株¥5,000で発行し、払込金は当座預金口座に入金された。払込金額は全額を資本金とする。",d:[["当座預金",500000]],c:[["資本金",500000]],e:"100株×5,000=500,000を全額資本金にします。"},
+{j:1,q:"株主総会で、繰越利益剰余金から株主への配当¥200,000と利益準備金¥20,000の積立てが決議された。",d:[["繰越利益剰余金",220000]],c:[["未払配当金",200000],["利益準備金",20000]],e:"決議時点では未払配当金(負債)。支払時に未払配当金を減らします。"}
+]},
+/* ===== Day 9 ===== */
+{t:"決算整理Ⅰ",s:"売上原価と貸倒引当金",
+lesson:`
+<h3>決算とは</h3>
+<p>期末に帳簿を締め切り、財務諸表を作る手続きです。その前に行う修正が<b>決算整理仕訳</b>で、第2問・第3問で必ず問われます。今日から3日間が合否の分かれ目です。</p>
+<h3>売上原価の算定 —「しーくり くりしー」</h3>
+<p>当期に売れた商品の原価(売上原価)は次の式で求めます。</p>
+<div class="point"><b>売上原価 = 期首商品棚卸高 + 当期仕入高 − 期末商品棚卸高</b></div>
+<p>仕入勘定で売上原価を計算する場合の決算整理仕訳は2本セットです。</p>
+${ex([["仕入",40000]],[["繰越商品",40000]])}
+${ex([["繰越商品",60000]],[["仕入",60000]])}
+<p>↑ 期首¥40,000を繰越商品から仕入へ(<b>しーくり</b>)、期末¥60,000を仕入から繰越商品へ(<b>くりしー</b>)。この呪文で覚えましょう。</p>
+<h3>貸倒引当金(差額補充法)</h3>
+<p>売掛金・受取手形が回収不能(貸倒れ)になる場合に備え、決算で<b>貸倒引当金</b>を見積もります。</p>
+<div class="point"><b>繰入額 = 債権残高 × 設定率 − 貸倒引当金の残高</b>(差額補充法)<br>見積額より残高が多ければ、差額を<b>貸倒引当金戻入(収益)</b>にします。</div>
+${ex([["貸倒引当金繰入",6000]],[["貸倒引当金",6000]])}
+<h3>実際に貸し倒れたとき</h3>
+<ul>
+<li><b>前期以前</b>に発生した債権 → まず<b>貸倒引当金</b>を取り崩し、足りない分は<b>貸倒損失(費用)</b></li>
+<li><b>当期</b>に発生した債権 → 全額<b>貸倒損失</b>(引当金は前期末の債権にしか設定していないため)</li>
+<li>前期に貸倒処理した債権をあとで回収 → <b>償却債権取立益(収益)</b></li>
+</ul>
+`,
+pool:["仕入","繰越商品","貸倒引当金繰入","貸倒引当金","貸倒引当金戻入","貸倒損失","売掛金","現金","償却債権取立益"],
+qs:[
+{j:1,q:"決算につき、売上原価を仕入勘定で算定する。期首商品棚卸高は¥40,000である(期首分の振替仕訳のみ答えること)。",d:[["仕入",40000]],c:[["繰越商品",40000]],e:"「しーくり」: 期首の繰越商品を仕入勘定へ振り替えます。"},
+{j:1,q:"決算につき、売上原価を仕入勘定で算定する。期末商品棚卸高は¥60,000である(期末分の振替仕訳のみ答えること)。",d:[["繰越商品",60000]],c:[["仕入",60000]],e:"「くりしー」: 期末在庫を仕入勘定から繰越商品へ振り替えます。"},
+{j:1,q:"決算につき、売掛金残高¥500,000に対して2%の貸倒引当金を差額補充法で設定する。貸倒引当金の残高は¥4,000である。",d:[["貸倒引当金繰入",6000]],c:[["貸倒引当金",6000]],e:"見積額500,000×2%=10,000。残高4,000との差額6,000を繰り入れます。"},
+{j:1,q:"決算につき、売掛金残高¥500,000に対して2%の貸倒引当金を差額補充法で設定する。貸倒引当金の残高は¥12,000である。",d:[["貸倒引当金",2000]],c:[["貸倒引当金戻入",2000]],e:"見積額10,000より残高12,000が多いので、差額2,000を戻入(収益)にします。"},
+{j:1,q:"前期に発生した売掛金¥30,000が貸し倒れた。貸倒引当金の残高は¥50,000である。",d:[["貸倒引当金",30000]],c:[["売掛金",30000]],e:"前期発生分は貸倒引当金を優先して取り崩します。"},
+{j:1,q:"前期に発生した売掛金¥80,000が貸し倒れた。貸倒引当金の残高は¥50,000である。",d:[["貸倒引当金",50000],["貸倒損失",30000]],c:[["売掛金",80000]],e:"引当金50,000で足りない30,000は貸倒損失(費用)にします。"},
+{j:1,q:"当期に発生した売掛金¥20,000が貸し倒れた。なお、貸倒引当金の残高が¥40,000ある。",d:[["貸倒損失",20000]],c:[["売掛金",20000]],e:"当期発生分の貸倒れは、引当金があっても全額貸倒損失です。"},
+{j:1,q:"前期に貸倒れとして処理した売掛金¥15,000を、当期になって現金で回収した。",d:[["現金",15000]],c:[["償却債権取立益",15000]],e:"過年度に貸倒処理済みの債権の回収は償却債権取立益(収益)です。"},
+{n:1,q:"期首商品棚卸高¥40,000、当期仕入高¥300,000、期末商品棚卸高¥60,000のとき、売上原価はいくら?",a:280000,e:"40,000+300,000−60,000=280,000。「期首+仕入−期末」の公式です。"},
+{m:1,q:"差額補充法の説明として正しいものはどれ?",ch:["見積額の全額を毎期繰り入れる","見積額と引当金残高との差額だけを繰り入れる(または戻し入れる)","貸倒れが発生してから引当金を設定する","債権残高の全額を引当金にする"],a:1,e:"差額補充法は「見積額−残高」の差額のみを繰入れ(マイナスなら戻入れ)ます。"}
+]},
+/* ===== Day 10 ===== */
+{t:"決算整理Ⅱ",s:"経過勘定・貯蔵品・当座借越",
+lesson:`
+<h3>経過勘定 — 費用・収益の前払い/未払い</h3>
+<p>家賃や利息などの継続的なサービスは、当期の分だけを費用・収益にするよう決算で調整します。4パターンあります。</p>
+<ul>
+<li>払いすぎた費用(次期の分) → <b>前払費用(資産)</b> 例: 前払家賃・前払保険料</li>
+<li>まだ払っていない当期の費用 → <b>未払費用(負債)</b> 例: 未払利息</li>
+<li>もらいすぎた収益 → <b>前受収益(負債)</b> 例: 前受家賃</li>
+<li>まだもらっていない当期の収益 → <b>未収収益(資産)</b> 例: 未収利息</li>
+</ul>
+${ex([["前払家賃",30000]],[["支払家賃",30000]])}
+<p>↑ 支払家賃のうち¥30,000が次期分だった例。費用を減らして資産に振り替えます。</p>
+<div class="point"><b>覚え方</b>: 「前払」「未収」は<b>資産</b>(いいこと)、「前受」「未払」は<b>負債</b>(義務)。翌期首には逆仕訳(再振替仕訳)をします。</div>
+<h3>貯蔵品</h3>
+<p>期末に未使用の<b>収入印紙(租税公課)や郵便切手(通信費)</b>は、<b>貯蔵品(資産)</b>に振り替えます。</p>
+${ex([["貯蔵品",6000]],[["租税公課",4000],["通信費",2000]])}
+<h3>当座借越の振替え</h3>
+<p>決算日に当座預金勘定が<b>貸方残高</b>(=借越し状態)なら、<b>当座借越(負債)</b>または借入金に振り替えます。</p>
+${ex([["当座預金",50000]],[["当座借越",50000]])}
+<h3>現金過不足の整理</h3>
+<p>決算まで原因不明の現金過不足は、借方残高なら<b>雑損</b>、貸方残高なら<b>雑益</b>に振り替えます。</p>
+`,
+pool:["支払家賃","前払家賃","受取家賃","前受家賃","支払利息","未払利息","受取利息","未収利息","保険料","前払保険料","貯蔵品","租税公課","通信費","当座預金","当座借越","現金過不足","雑益","雑損"],
+qs:[
+{j:1,q:"決算につき、支払家賃¥120,000のうち¥30,000は次期の分であることが判明した。",d:[["前払家賃",30000]],c:[["支払家賃",30000]],e:"次期分の費用を減らし、前払家賃(資産)に振り替えます。"},
+{j:1,q:"決算につき、借入金にかかる当期分の利息¥5,000が未払いであることが判明した。",d:[["支払利息",5000]],c:[["未払利息",5000]],e:"当期分の費用を追加計上し、未払利息(負債)を立てます。"},
+{j:1,q:"決算につき、受取家賃¥160,000のうち¥40,000は次期の分であることが判明した。",d:[["受取家賃",40000]],c:[["前受家賃",40000]],e:"もらいすぎた収益を減らし、前受家賃(負債)に振り替えます。"},
+{j:1,q:"決算につき、貸付金にかかる当期分の利息¥6,000が未収であることが判明した。",d:[["未収利息",6000]],c:[["受取利息",6000]],e:"当期分の収益を追加計上し、未収利息(資産)を立てます。"},
+{j:1,q:"翌期首になったので、前期末に計上した前払家賃¥30,000について再振替仕訳を行う。",d:[["支払家賃",30000]],c:[["前払家賃",30000]],e:"再振替仕訳は決算整理仕訳の逆仕訳です。"},
+{j:1,q:"決算につき、未使用の収入印紙¥4,000と郵便切手¥2,000を貯蔵品に振り替える。",d:[["貯蔵品",6000]],c:[["租税公課",4000],["通信費",2000]],e:"印紙は租税公課から、切手は通信費から貯蔵品(資産)へ振り替えます。"},
+{j:1,q:"決算につき、当座預金勘定の貸方残高¥50,000を適切な勘定に振り替える。",d:[["当座預金",50000]],c:[["当座借越",50000]],e:"貸方残高=借越し。当座借越(負債)に振り替えて当座預金をゼロにします。"},
+{j:1,q:"決算につき、現金過不足勘定の貸方残高¥3,000の原因が不明のままである。",d:[["現金過不足",3000]],c:[["雑益",3000]],e:"貸方残高(現金が多かった)で原因不明なら雑益(収益)です。"},
+{m:1,q:"経過勘定の分類として正しい組み合わせはどれ?",ch:["前払費用=負債、未払費用=資産","前払費用=資産、未払費用=負債","前受収益=資産、未収収益=負債","すべて費用の勘定"],a:1,e:"「前払」「未収」は資産、「前受」「未払」は負債です。"},
+{n:1,q:"8月1日に向こう1年分の保険料¥24,000を支払った。決算日は3月31日である。決算で前払保険料に振り替える金額はいくら?",a:8000,e:"翌期分は4月〜7月の4か月分。24,000×4/12=8,000です。"}
+]},
+/* ===== Day 11 ===== */
+{t:"精算表・財務諸表",s:"第3問対策 — 決算書を作る",
+lesson:`
+<h3>精算表とは</h3>
+<p>精算表は<b>残高試算表 → 修正記入(決算整理) → 損益計算書・貸借対照表</b>の流れを1枚にまとめた表です。第3問(35点)では精算表または財務諸表の作成が出題されます。</p>
+<ul>
+<li><b>収益・費用</b>の科目 → 損益計算書(P/L)欄へ</li>
+<li><b>資産・負債・資本</b>の科目 → 貸借対照表(B/S)欄へ</li>
+<li>試算表の金額に修正記入を加減して右へ流す(同じ側なら加算、逆側なら減算)</li>
+</ul>
+<div class="point"><b>当期純利益の位置</b>: 収益>費用なら、当期純利益は<b>P/L欄の借方</b>と<b>B/S欄の貸方</b>に記入します(貸借を一致させるため)。</div>
+<h3>財務諸表での表示名</h3>
+<p>帳簿上の科目名と財務諸表の表示名が異なるものに注意。</p>
+<ul>
+<li>繰越商品 → B/Sでは<b>「商品」</b></li>
+<li>前払家賃・前払保険料など → <b>「前払費用」</b>にまとめる</li>
+<li>貸倒引当金・減価償却累計額 → 資産から<b>控除する形式</b>で表示</li>
+<li>当期純利益 → B/Sでは<b>繰越利益剰余金に加算</b>される</li>
+</ul>
+<h3>解く手順(第3問)</h3>
+<ul>
+<li>① 決算整理事項を1つずつ仕訳に起こす(昨日までの内容!)</li>
+<li>② 修正記入欄に書き込む</li>
+<li>③ 横に流してP/L・B/S欄を埋め、最後に当期純利益で貸借を一致させる</li>
+</ul>
+<p>今日の演習は、精算表でよく問われる金額計算を1問ずつ切り出した形式です。電卓を用意して解きましょう。</p>
+`,
+pool:[],
+qs:[
+{n:1,q:"残高試算表の仕入は¥500,000、期首商品棚卸高は¥50,000、期末商品棚卸高は¥70,000である。損益計算書に計上される売上原価はいくら?",a:480000,e:"50,000+500,000−70,000=480,000です。"},
+{n:1,q:"建物(取得原価¥1,200,000、残存価額ゼロ、耐用年数30年)について定額法で減価償却を行う。当期の減価償却費はいくら?",a:40000,e:"1,200,000÷30年=40,000です。"},
+{n:1,q:"売掛金¥300,000と受取手形¥200,000の合計に対して2%の貸倒引当金を差額補充法で設定する。貸倒引当金の残高は¥3,000である。繰入額はいくら?",a:7000,e:"(300,000+200,000)×2%=10,000。残高3,000との差額7,000を繰り入れます。"},
+{m:1,q:"精算表で当期純利益(収益>費用)が記入される場所の組み合わせはどれ?",ch:["P/L欄の借方とB/S欄の貸方","P/L欄の貸方とB/S欄の借方","P/L欄の借方とB/S欄の借方","修正記入欄の借方と貸方"],a:0,e:"利益はP/L借方(費用側に追加して貸借一致)とB/S貸方(資本の増加)に記入します。"},
+{n:1,q:"当期の収益総額は¥900,000、費用総額は¥820,000であった。当期純利益はいくら?",a:80000,e:"900,000−820,000=80,000です。"},
+{m:1,q:"貸借対照表上、「繰越商品」勘定はどの表示名で記載される?",ch:["繰越商品","仕入","商品","棚卸資産振替高"],a:2,e:"B/Sでは「商品」という表示名を使います。"},
+{m:1,q:"当期純利益は、貸借対照表ではどの項目に反映される?",ch:["資本金に加算","繰越利益剰余金に加算","未払金に計上","利益準備金に加算"],a:1,e:"当期純利益は繰越利益剰余金に加算されます。"},
+{n:1,q:"残高試算表の保険料¥36,000は、当期の8月1日に支払った向こう1年分である。決算日は3月31日。貸借対照表に計上される前払保険料はいくら?",a:12000,e:"翌期分は4〜7月の4か月分。36,000×4/12=12,000です。"}
+]},
+/* ===== Day 12 ===== */
+{t:"帳簿・伝票・損益振替",s:"第2問対策 — 補助簿と伝票",
+lesson:`
+<h3>主要簿と補助簿</h3>
+<p><b>仕訳帳と総勘定元帳</b>が主要簿(必ず作る)。補助簿は必要に応じて作ります: 現金出納帳、当座預金出納帳、小口現金出納帳、仕入帳、売上帳、受取手形記入帳、支払手形記入帳、売掛金元帳(得意先元帳)、買掛金元帳(仕入先元帳)、商品有高帳、固定資産台帳。</p>
+<div class="point"><b>頻出</b>: 「この取引でどの補助簿に記入するか」。取引に登場した科目から機械的に選びます。商品の仕入・売上・返品では<b>商品有高帳</b>も忘れずに。</div>
+<h3>商品有高帳(先入先出法)</h3>
+<p>商品の受入れ・払出しを原価で記録する帳簿。<b>先入先出法</b>は「先に仕入れたものから先に売る」と仮定して払出単価を決めます。</p>
+<ul>
+<li>例: 期首10個@¥100、仕入20個@¥120。25個売ったら → 10個は@¥100、15個は@¥120で払い出す</li>
+<li>売上原価 = 10×100+15×120 = ¥2,800、月末在庫 = 5個×@¥120 = ¥600</li>
+<li>※返品や売価は商品有高帳では<b>原価</b>で扱う点に注意</li>
+</ul>
+<h3>3伝票制</h3>
+<ul>
+<li><b>入金伝票</b> … 現金が増える取引(借方が現金)</li>
+<li><b>出金伝票</b> … 現金が減る取引(貸方が現金)</li>
+<li><b>振替伝票</b> … 現金が動かない取引(仕訳をそのまま書く)</li>
+</ul>
+<p>一部現金取引(例: ¥50,000の売上のうち¥10,000だけ現金)は、①取引を分解する方法、②いったん全額を掛け取引と擬制する方法、の2通りで起票できます。</p>
+<h3>損益振替 — 帳簿の締切り</h3>
+<p>決算の最後に、収益・費用の各勘定を<b>損益勘定</b>に集めて、差額(当期純利益)を<b>繰越利益剰余金</b>へ振り替えます。</p>
+${ex([["売上",800000]],[["損益",800000]])}
+${ex([["損益",500000]],[["仕入",500000]])}
+${ex([["損益",120000]],[["繰越利益剰余金",120000]])}
+`,
+pool:["現金","売掛金","売上","仕入","損益","繰越利益剰余金"],
+qs:[
+{m:1,q:"「商品を掛けで仕入れた」とき、記入される補助簿の組み合わせとして正しいものはどれ?",ch:["仕入帳・買掛金元帳・商品有高帳","仕入帳・現金出納帳","売上帳・売掛金元帳・商品有高帳","当座預金出納帳・仕入帳"],a:0,e:"仕入→仕入帳と商品有高帳、掛け→買掛金元帳。現金は動いていません。"},
+{n:1,q:"先入先出法で記帳している。月初在庫10個(@¥100)、10日に20個(@¥120)仕入れ、15日に25個売り上げた。売り上げた25個の払出原価(売上原価)はいくら?",a:2800,e:"先に月初の10個@100を払い出し、残り15個は@120。10×100+15×120=2,800です。"},
+{n:1,q:"上の取引のあと、月末在庫の金額はいくら?",a:600,e:"残るのは@120の商品5個。5×120=600です。"},
+{m:1,q:"3伝票制において、入金伝票に記入する取引はどれ?",ch:["現金が増える取引","現金が減る取引","現金が動かない取引","すべての取引"],a:0,e:"入金伝票=借方が現金の取引です。出金伝票は貸方が現金、それ以外は振替伝票。"},
+{m:1,q:"商品¥50,000を売り上げ、¥10,000は現金、残額は掛けとした。「取引を分解する方法」で入金伝票に(売上 10,000)と記入した場合、振替伝票に記入される仕訳はどれ?",ch:["(借)売掛金 40,000 (貸)売上 40,000","(借)売掛金 50,000 (貸)売上 50,000","(借)現金 10,000 (貸)売掛金 10,000","(借)売上 40,000 (貸)売掛金 40,000"],a:0,e:"分解方式では現金売上10,000と掛け売上40,000に分けます。擬制方式なら振替伝票は50,000になります。"},
+{m:1,q:"決算において損益勘定に振り替えられるのはどの勘定?",ch:["資産と負債の勘定","収益と費用の勘定","資本の勘定のみ","すべての勘定"],a:1,e:"収益・費用(P/L項目)を損益勘定に集約します。資産・負債・資本は次期に繰り越します。"},
+{j:1,q:"決算につき、売上勘定の残高¥800,000を損益勘定に振り替える。",d:[["売上",800000]],c:[["損益",800000]],e:"収益の勘定は借方に記入してゼロにし、損益勘定の貸方へ移します。"},
+{j:1,q:"決算につき、仕入勘定の残高(売上原価)¥500,000を損益勘定に振り替える。",d:[["損益",500000]],c:[["仕入",500000]],e:"費用の勘定は貸方に記入してゼロにし、損益勘定の借方へ移します。"},
+{j:1,q:"決算につき、損益勘定の貸方残高(当期純利益)¥120,000を繰越利益剰余金勘定に振り替える。",d:[["損益",120000]],c:[["繰越利益剰余金",120000]],e:"当期純利益は繰越利益剰余金(資本)の増加として振り替えます。"},
+{m:1,q:"次のうち、当座預金出納帳に記入されない取引はどれ?",ch:["小切手を振り出して買掛金を支払った","当座預金口座に売掛金が振り込まれた","現金で商品を仕入れた","当座預金口座から借入金を返済した"],a:2,e:"現金仕入では当座預金が動かないため、記入されるのは現金出納帳などです。"}
+]},
+/* ===== Day 13 ===== */
+{t:"模擬試験Ⅰ(仕訳15問)",s:"本番形式・目標13問正解",
+lesson:`
+<h3>模擬試験Ⅰの受け方</h3>
+<p>本番の第1問と同じ<b>仕訳15問</b>です。次のルールで挑戦しましょう。</p>
+<ul>
+<li>制限時間は<b>20分</b>を目安に(タイマーをセット!)</li>
+<li>1問3点、45点満点。<b>目標は39点(13問)以上</b></li>
+<li>途中で解説を読み込みすぎず、まず全問解き切る</li>
+</ul>
+<div class="point"><b>直前チェック</b><br>
+・付随費用は取得原価に含める / 売上の発送費は費用<br>
+・当期発生債権の貸倒れは全額「貸倒損失」<br>
+・税込金額は ÷1.1 で本体価格に<br>
+・「商品以外」の後日決済は未収入金・未払金</div>
+<p>終わったら間違えた問題を必ず「復習」タブでやり直すこと。明日は総仕上げの模試Ⅱです。</p>
+`,
+pool:["現金","当座預金","普通預金","売掛金","買掛金","受取手形","支払手形","電子記録債権","電子記録債務","クレジット売掛金","前払金","前受金","未収入金","未払金","仮払金","仮受金","貸付金","借入金","建物","備品","土地","車両運搬具","差入保証金","仕入","売上","租税公課","仮払法人税等","法人税等","未払法人税等","仮払消費税","仮受消費税","未払消費税","資本金","繰越利益剰余金","未払配当金","利益準備金","貸倒引当金","貸倒引当金繰入","貸倒損失","償却債権取立益","減価償却費","車両運搬具減価償却累計額","固定資産売却損","固定資産売却益","保険料","前払保険料","当座借越","受取利息","支払利息","支払手数料","旅費交通費"],
+qs:[
+{j:1,q:"商品¥88,000(うち消費税¥8,000)を仕入れ、代金は掛けとした。消費税は税抜方式で記帳する。",d:[["仕入",80000],["仮払消費税",8000]],c:[["買掛金",88000]],e:"本体80,000を仕入、消費税8,000を仮払消費税にします。"},
+{j:1,q:"建物にかかる固定資産税¥60,000を、納付書にもとづき普通預金口座から納付した。",d:[["租税公課",60000]],c:[["普通預金",60000]],e:"固定資産税は租税公課(費用)です。"},
+{j:1,q:"決算につき、売掛金残高¥400,000に対して2%の貸倒引当金を差額補充法により設定する。貸倒引当金の残高は¥5,000である。",d:[["貸倒引当金繰入",3000]],c:[["貸倒引当金",3000]],e:"見積額8,000−残高5,000=3,000を繰り入れます。"},
+{j:1,q:"期首に、車両運搬具(取得原価¥900,000、減価償却累計額¥540,000)を¥300,000で売却し、代金は翌月に受け取ることにした。",d:[["未収入金",300000],["車両運搬具減価償却累計額",540000],["固定資産売却損",60000]],c:[["車両運搬具",900000]],e:"帳簿価額360,000を300,000で売却したので売却損60,000です。"},
+{j:1,q:"増資のため株式50株を1株¥8,000で発行し、払込金は普通預金口座に入金された。払込金額は全額を資本金とする。",d:[["普通預金",400000]],c:[["資本金",400000]],e:"50株×8,000=400,000を資本金にします。"},
+{j:1,q:"かねて受け取っていた約束手形¥120,000が満期日となり、当座預金口座に入金された。",d:[["当座預金",120000]],c:[["受取手形",120000]],e:"満期決済で受取手形が減少します。"},
+{j:1,q:"決算につき、保険料のうち¥9,000を前払分として次期に繰り延べる。",d:[["前払保険料",9000]],c:[["保険料",9000]],e:"次期分の費用を前払保険料(資産)へ振り替えます。"},
+{j:1,q:"従業員の出張にあたり、旅費の概算額¥40,000を現金で前渡しした。",d:[["仮払金",40000]],c:[["現金",40000]],e:"概算払いは仮払金(資産)です。"},
+{j:1,q:"電子記録債務¥70,000の支払期日が到来し、当座預金口座から支払われた。",d:[["電子記録債務",70000]],c:[["当座預金",70000]],e:"電子記録債務(負債)の減少です。"},
+{j:1,q:"決算の結果、当期の法人税、住民税及び事業税が¥250,000と確定した。なお、中間納付額¥100,000がある。",d:[["法人税等",250000]],c:[["仮払法人税等",100000],["未払法人税等",150000]],e:"年税額250,000から中間納付100,000を差し引いた150,000が未払法人税等です。"},
+{j:1,q:"商品¥30,000を注文し、内金として¥6,000の小切手を振り出して支払った。",d:[["前払金",6000]],c:[["当座預金",6000]],e:"商品の内金は前払金、小切手の振出しは当座預金の減少です。"},
+{j:1,q:"事務所の賃借にあたり、敷金¥120,000を普通預金口座から支払った。",d:[["差入保証金",120000]],c:[["普通預金",120000]],e:"敷金は差入保証金(資産)です。"},
+{j:1,q:"株主総会で、繰越利益剰余金から配当¥150,000と利益準備金¥15,000の積立てが決議された。",d:[["繰越利益剰余金",165000]],c:[["未払配当金",150000],["利益準備金",15000]],e:"配当は未払配当金(負債)、あわせて利益準備金を積み立てます。"},
+{j:1,q:"前期に貸倒れとして処理した売掛金¥25,000を、当期になって現金で回収した。",d:[["現金",25000]],c:[["償却債権取立益",25000]],e:"貸倒処理済み債権の回収は償却債権取立益です。"},
+{j:1,q:"決算につき、当座預金勘定の貸方残高¥80,000を当座借越勘定に振り替える。",d:[["当座預金",80000]],c:[["当座借越",80000]],e:"貸方残高を当座借越(負債)へ振り替えます。"}
+]},
+/* ===== Day 14 ===== */
+{t:"模擬試験Ⅱ・総仕上げ",s:"仕訳10問+第2・3問対策5問",
+lesson:`
+<h3>最終日 — 本番へのチェックリスト</h3>
+<p>模試Ⅱは仕訳10問+第2問・第3問形式5問のミックスです。解き終えたら「復習」でこれまでの間違いをゼロにしましょう。</p>
+<div class="point"><b>本番(CBT)の心得</b><br>
+・試験時間60分: 第1問(仕訳15問)に20分 → 第3問(決算書)に20分 → 第2問に15分 → 見直し5分<br>
+・第2問が難しく感じたら後回しでOK。<b>第1問+第3問で70点</b>を狙う<br>
+・電卓は持ち込み可。メモ用紙が配られるのでT字勘定や仕訳をメモしながら解く</div>
+<h3>最重要ポイント総復習</h3>
+<ul>
+<li>仕訳の型: 資産増・費用発生=借方 / 負債増・資本増・収益発生=貸方</li>
+<li>売上原価 = 期首 + 仕入 − 期末(しーくり くりしー)</li>
+<li>貸倒引当金は差額補充法、当期発生分の貸倒れは全額貸倒損失</li>
+<li>減価償却は定額法・間接法・月割り</li>
+<li>経過勘定: 前払・未収=資産 / 前受・未払=負債</li>
+<li>当期純利益 → 損益勘定から繰越利益剰余金へ</li>
+</ul>
+<p>2週間おつかれさまでした。あとは本番まで「復習」タブの間違い直しと模試のやり直しを回すだけです。合格を祈っています!</p>
+`,
+pool:["現金","当座預金","普通預金","売掛金","買掛金","電子記録債権","電子記録債務","繰越商品","前払金","前受金","未収入金","未払金","備品","建物","土地","仕入","売上","給料","所得税預り金","租税公課","通信費","貯蔵品","未収利息","受取利息","減価償却費","備品減価償却累計額","貸倒損失","貸倒引当金","仮受消費税","仮払消費税","未払消費税","損益","繰越利益剰余金"],
+qs:[
+{j:1,q:"商品¥150,000を売り上げ、代金のうち¥50,000は先方振出しの小切手で受け取り、残額は掛けとした。",d:[["現金",50000],["売掛金",100000]],c:[["売上",150000]],e:"他人振出しの小切手は現金です。"},
+{j:1,q:"収入印紙¥6,000と郵便切手¥3,000を購入し、代金は現金で支払った(ともにただちに使用する)。",d:[["租税公課",6000],["通信費",3000]],c:[["現金",9000]],e:"印紙は租税公課、切手は通信費です。"},
+{j:1,q:"決算につき、期末商品棚卸高¥90,000を計上する(売上原価は仕入勘定で算定しており、期末分の振替仕訳のみ答えること)。",d:[["繰越商品",90000]],c:[["仕入",90000]],e:"「くりしー」: 期末在庫を仕入から繰越商品へ振り替えます。"},
+{j:1,q:"給料¥300,000の支払いにあたり、所得税の源泉徴収額¥18,000を差し引き、残額を普通預金口座から振り込んだ。",d:[["給料",300000]],c:[["所得税預り金",18000],["普通預金",282000]],e:"給料は総額計上、源泉税は所得税預り金(負債)です。"},
+{j:1,q:"決算につき、受取利息の当期未収分¥4,500を計上する。",d:[["未収利息",4500]],c:[["受取利息",4500]],e:"未収収益の計上。未収利息は資産です。"},
+{j:1,q:"決算につき、期首に取得した備品(取得原価¥360,000、耐用年数4年、残存価額ゼロ)について定額法・間接法で減価償却を行う。",d:[["減価償却費",90000]],c:[["備品減価償却累計額",90000]],e:"360,000÷4年=90,000です。"},
+{j:1,q:"当期に発生した売掛金¥18,000が貸し倒れた。",d:[["貸倒損失",18000]],c:[["売掛金",18000]],e:"当期発生分は引当金を使わず全額貸倒損失です。"},
+{j:1,q:"買掛金¥95,000について、電子記録債務の発生記録の請求を受け、これを承諾した。",d:[["買掛金",95000]],c:[["電子記録債務",95000]],e:"買掛金から電子記録債務への振替えです。"},
+{j:1,q:"決算につき、消費税の納付額を計算した。仮受消費税は¥45,000、仮払消費税は¥28,000である(税抜方式)。",d:[["仮受消費税",45000]],c:[["仮払消費税",28000],["未払消費税",17000]],e:"差額17,000が未払消費税になります。"},
+{j:1,q:"決算につき、損益勘定で算定された当期純利益¥150,000を繰越利益剰余金勘定に振り替える。",d:[["損益",150000]],c:[["繰越利益剰余金",150000]],e:"純利益は損益勘定から繰越利益剰余金へ振り替えます。"},
+{n:1,q:"【第3問形式】残高試算表の仕入は¥620,000、期首商品棚卸高は¥80,000、期末商品棚卸高は¥60,000である。損益計算書の売上原価はいくら?",a:640000,e:"80,000+620,000−60,000=640,000です。"},
+{m:1,q:"【第2問形式】「商品を現金で売り上げた」とき、記入される補助簿の組み合わせはどれ?",ch:["現金出納帳・売上帳・商品有高帳","売掛金元帳・売上帳","現金出納帳・仕入帳","当座預金出納帳・売上帳・商品有高帳"],a:0,e:"現金→現金出納帳、売上→売上帳と商品有高帳です。"},
+{n:1,q:"【第2問形式】先入先出法で記帳している。月初在庫20個(@¥50)、当月仕入30個(@¥60)、当月売上40個。売上原価はいくら?",a:2200,e:"20×50+20×60=2,200。先に@50の20個から払い出します。"},
+{m:1,q:"【第3問形式】未払費用(未払利息など)は貸借対照表のどの区分に表示される?",ch:["資産","負債","純資産","収益"],a:1,e:"「未払」「前受」は負債、「前払」「未収」は資産です。"},
+{n:1,q:"【第3問形式】12月1日に¥600,000を年利率2%で借り入れた(利息は返済時払い)。決算日は3月31日。決算で計上する未払利息はいくら?",a:4000,e:"12月〜3月の4か月分。600,000×2%×4/12=4,000です。"}
+]}
+];
+
+/* assign ids */
+DAYS.forEach((d,di)=>d.qs.forEach((q,qi)=>{q.id=(di+1)*100+qi;q.day=di+1;}));
+function findQ(id){const d=DAYS[Math.floor(id/100)-1];return d?d.qs.find(q=>q.id===id):null;}
+
+/* ---------- views ---------- */
+const app=$("#app");
+let view={name:"home"};
+function go(v){view=v;window.scrollTo(0,0);render();}
+
+/* event delegation (no inline handlers — CSP-safe) */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-act]");
+  if(!t)return;
+  const act=t.dataset.act;
+  if(act==="go")go(JSON.parse(t.dataset.view));
+  else if(act==="startPlan")startPlan();
+  else if(act==="startReview")startReview();
+  else if(act==="startQuiz")startQuiz(Number(t.dataset.d));
+  else if(act==="lessonDone")lessonDone(Number(t.dataset.d));
+  else if(act==="judge")judge();
+  else if(act==="next")nextQ();
+  else if(act==="quit")quitQuiz();
+  else if(act==="pick")pick(t);
+  else if(act==="clearWrong")clearWrong();
+  else if(act==="resetAll")resetAll();
+  else if(act==="mark")toggleMark(t);
+  else if(act==="unmark"){delete S.marks[t.dataset.id];save();render();}
+  else if(act==="startMarks")startMarks();
+  else if(act==="toggleRestore"){const b=$("#restorebox");b.hidden=!b.hidden;}
+  else if(act==="importOnb")doImport($("#onbcode").value);
+  else if(act==="exportData"){$("#xfer").value=encodeState();$("#xfer").select();}
+  else if(act==="copyData"){
+    const ta=$("#xfer");if(!ta.value)ta.value=encodeState();
+    ta.select();ta.setSelectionRange(0,ta.value.length);
+    let ok=false;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(()=>{},()=>{});ok=true;}
+    else{try{ok=document.execCommand("copy");}catch(e){}}
+    t.textContent=ok?"コピーしました":"長押しでコピーしてください";
+    setTimeout(()=>{t.textContent="コードをコピー";},2000);
+  }
+  else if(act==="importData")doImport($("#xfer").value);
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="gq"){
+    const q=e.target.value.trim();
+    document.querySelectorAll(".gitem").forEach(el=>{el.style.display=!q||el.textContent.includes(q)?"":"none";});
+  }
+});
+document.addEventListener("focusout",e=>{
+  if(e.target.matches&&e.target.matches('input[inputmode="numeric"]'))fmtIn(e.target);
+});
+document.addEventListener("change",e=>{
+  if(e.target.dataset&&e.target.dataset.act==="changeStart")changeStart(e.target.value);
+});
+function goAttr(v){return `data-act="go" data-view='${JSON.stringify(v)}'`;}
+
+function header(){
+  return '<div class="top"><span class="brand serif">簿記三級帳<small>14 DAYS</small></span><button '+goAttr({name:"settings"})+'>設定</button></div>';
+}
+
+function render(){
+  if(!S.start&&view.name!=="settings"){app.innerHTML=onboarding();return;}
+  if(view.name==="home")app.innerHTML=header()+home();
+  else if(view.name==="day")app.innerHTML=header()+dayView(view.d,view.tab||"lesson");
+  else if(view.name==="quiz")app.innerHTML=header()+quizView();
+  else if(view.name==="result")app.innerHTML=header()+resultView();
+  else if(view.name==="marks")app.innerHTML=header()+marksView();
+  else if(view.name==="glossary")app.innerHTML=header()+glossaryView();
+  else if(view.name==="settings")app.innerHTML=header()+settingsView();
+}
+
+/* onboarding */
+function onboarding(){
+  const today=new Date();const iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  return `<div class="onb">
+    <div class="mark serif">簿</div>
+    <h1>簿記3級<br>14日間チャレンジ</h1>
+    <p>1日30分×14日で、日商簿記3級(ネット試験)の合格レベルを目指す学習アプリです。</p>
+    <div class="feat">
+      <div><b>Day 1–6</b><span>仕訳の基礎から固定資産まで、毎日講義+演習10問</span></div>
+      <div><b>Day 7</b><span>1週目の総まとめ仕訳15問</span></div>
+      <div><b>Day 8–12</b><span>税金・決算整理・精算表・帳簿(第2問・第3問対策)</span></div>
+      <div><b>Day 13–14</b><span>本番形式の模擬試験×2</span></div>
+    </div>
+    <div class="datefield">
+      <label for="startdate">学習開始日</label>
+      <input type="date" id="startdate" value="${iso}">
+    </div>
+    <button class="btn wide" data-act="startPlan">この日から始める</button>
+    <button class="linklike" data-act="toggleRestore">引き継ぎコードから復元する</button>
+    <div id="restorebox" hidden style="max-width:280px;margin:6px auto 0;text-align:left">
+      <textarea id="onbcode" class="xfer" rows="3" placeholder="以前に作成した引き継ぎコードを貼り付け"></textarea>
+      <button class="btn ghost wide" data-act="importOnb" style="margin-top:8px">このコードで復元</button>
+    </div>
+  </div>`;
+}
+function startPlan(){
+  const v=$("#startdate").value;
+  if(!v)return;
+  S.start=v;save();go({name:"home"});
+}
+
+/* home */
+function dayStatus(d){
+  const st=S.days[d];
+  if(!st)return 0;
+  if(st.best)return 2;
+  if(st.lesson)return 1;
+  return 0;
+}
+function home(){
+  const td=todayDay();
+  const doneCount=DAYS.reduce((n,_,i)=>n+(dayStatus(i+1)===2?1:0),0);
+  const pct=Math.round(doneCount/14*100);
+  const past=schedulePassed();
+  const d=DAYS[td-1];
+  const st=dayState(td);
+  const wrongCount=Object.keys(S.wrong).length;
+  let todayCard;
+  if(past&&doneCount===14){
+    todayCard=`<div class="card today-card"><div class="eyebrow">COMPLETE</div><h2 class="serif">全日程 修了!</h2><div class="meta">おつかれさまでした。本番までは復習と模試のやり直しを回しましょう。</div><button class="btn" data-act="startReview">間違えた問題を復習する</button></div>`;
+  }else{
+    todayCard=`<div class="card today-card">
+      <div class="eyebrow">DAY ${td} ・ ${past?"日程終了後":fmtDate(dateOfDay(td))} ・ 今日の学習</div>
+      <h2 class="serif">${d.t}</h2>
+      <div class="meta">${d.s} ｜ 講義 約10分 + 演習${d.qs.length}問 約20分</div>
+      <button class="btn" ${goAttr({name:"day",d:td,tab:st.lesson?"quiz":"lesson"})}>${st.lesson?(st.best?"もう一度演習する":"演習に進む"):"今日の講義を始める"}</button>
+    </div>`;
+  }
+  const list=DAYS.map((dd,i)=>{
+    const n=i+1;const s=dayStatus(n);const best=S.days[n]&&S.days[n].best;
+    let chip;
+    if(s===2)chip=`<span class="status done">${best.score}/${best.total}</span>`;
+    else if(s===1)chip='<span class="status part">講義済</span>';
+    else if(n===td&&!past)chip='<span class="status today-mark">今日</span>';
+    else chip='<span class="status todo">未</span>';
+    return `<li><button ${goAttr({name:"day",d:n,tab:"lesson"})}>
+      <span class="daynum">${n}<small>${fmtDate(dateOfDay(n))}</small></span>
+      <span class="dayinfo"><span class="t">${dd.t}</span><span class="s">${dd.s}</span></span>
+      ${chip}</button></li>`;
+  }).join("");
+  return `<div class="hero">
+      <div class="eyebrow">日商簿記3級 ネット試験対応</div>
+      <h1>14日間チャレンジ</h1>
+      <p>1日30分。仕訳を制する者が簿記を制す。</p>
+      <div class="progressbar"><div style="width:${pct}%"></div></div>
+      <div class="progress-note"><span>${doneCount} / 14日 完了</span><span>${pct}%</span></div>
+    </div>
+    ${todayCard}
+    <ul class="daylist">${list}</ul>
+    <div class="home-tools">
+      <button class="btn ghost" data-act="startReview">復習 ${wrongCount}問</button>
+      <button class="btn ghost" ${goAttr({name:"marks"})}>★ ${Object.keys(S.marks).length}問</button>
+      <button class="btn ghost" ${goAttr({name:"glossary"})}>用語集</button>
+    </div>`;
+}
+
+/* day view */
+function dayView(d,tab){
+  const data=DAYS[d-1];const st=dayState(d);
+  const tabs=`<div class="tabs" role="tablist">
+    <button role="tab" aria-selected="${tab==="lesson"}" ${goAttr({name:"day",d:d,tab:"lesson"})}>講義</button>
+    <button role="tab" aria-selected="${tab==="quiz"}" ${goAttr({name:"day",d:d,tab:"quiz"})}>演習 (${data.qs.length}問)</button>
+  </div>`;
+  let body;
+  if(tab==="lesson"){
+    body=`<div class="lesson card">${data.lesson}
+      <div class="lesson-done"><button class="btn wide" data-act="lessonDone" data-d="${d}">${st.lesson?"講義を読み直した — 演習へ":"講義を読み終えた — 演習へ"}</button></div>
+    </div>`;
+  }else{
+    const best=st.best?`これまでのベスト: ${st.best.score}/${st.best.total}問正解`:"まだ挑戦していません";
+    body=`<div class="card" style="text-align:center;padding:26px 16px">
+      <p class="muted" style="margin:0 0 4px;font-size:13px">${best}</p>
+      <p style="margin:0 0 16px">全${data.qs.length}問 ・ 1問ずつ答え合わせをしながら進みます</p>
+      <button class="btn" data-act="startQuiz" data-d="${d}">演習を始める</button>
+    </div>`;
+  }
+  return `<button class="crumb" ${goAttr({name:"home"})}>← ホームに戻る</button>
+    <div class="dayhead"><div class="eyebrow">DAY ${d} ・ ${fmtDate(dateOfDay(d))}</div>
+    <h1 class="serif">${data.t}</h1><div class="meta">${data.s}</div></div>${tabs}${body}`;
+}
+function lessonDone(d){dayState(d).lesson=true;save();go({name:"day",d:d,tab:"quiz"});}
+
+/* ---------- quiz engine ---------- */
+let Q=null; /* {mode:"day"|"review", day, ids:[], i, score, answered, judged} */
+function startQuiz(d){
+  Q={mode:"day",day:d,ids:DAYS[d-1].qs.map(q=>q.id),i:0,score:0,judged:false};
+  go({name:"quiz"});
+}
+function startReview(){
+  const ids=Object.keys(S.wrong).map(Number).filter(id=>findQ(id));
+  if(!ids.length){alert("復習リストは空です。間違えた問題がここに溜まります。");return;}
+  Q={mode:"review",day:null,ids:ids,i:0,score:0,judged:false};
+  go({name:"quiz"});
+}
+function startMarks(){
+  const ids=Object.keys(S.marks).map(Number).filter(id=>findQ(id));
+  if(!ids.length){alert("ブックマークはまだありません。演習中に☆ボタンを押すと追加されます。");return;}
+  Q={mode:"marks",day:null,ids:ids,i:0,score:0,judged:false};
+  go({name:"quiz"});
+}
+function toggleMark(btn){
+  const q=findQ(Q.ids[Q.i]);
+  if(S.marks[q.id])delete S.marks[q.id];else S.marks[q.id]=true;
+  save();
+  const on=!!S.marks[q.id];
+  btn.textContent=on?"★":"☆";
+  btn.classList.toggle("on",on);
+  btn.setAttribute("aria-pressed",String(on));
+}
+function poolFor(q){
+  const base=DAYS[q.day-1].pool;
+  const used=[...q.d||[],...q.c||[]].map(x=>x[0]);
+  const set=[...new Set([...base,...used])];
+  return set;
+}
+function quizView(){
+  const id=Q.ids[Q.i];const q=findQ(id);
+  const total=Q.ids.length;
+  const marked=!!S.marks[q.id];
+  const modeLabel=Q.mode==="review"?"復習":Q.mode==="marks"?"ブックマーク":"DAY "+q.day;
+  const head=`<button class="crumb" data-act="quit">← 中断する</button>
+  <div class="qhead"><span class="n serif">${modeLabel} ・ 第${Q.i+1}問 / ${total}</span>
+  <span style="display:flex;gap:8px;align-items:center"><span class="cat">${q.j?"仕訳":q.m?"選択":"金額計算"}</span>
+  <button class="bkm${marked?" on":""}" data-act="mark" aria-pressed="${marked}" aria-label="この問題をブックマーク">${marked?"★":"☆"}</button></span></div>
+  <div class="qbar"><div style="width:${(Q.i)/total*100}%"></div></div>`;
+  let body;
+  if(q.j){
+    const opts=poolFor(q);
+    const sel=i=>'<select id="'+i+'"><option value="">科目を選択</option>'+opts.map(o=>'<option>'+esc(o)+'</option>').join("")+'</select>';
+    const rows=(side)=>[0,1,2].map(r=>`<div class="jrow">${sel(side+r)}<input id="${side}a${r}" type="text" inputmode="numeric" placeholder="金額" aria-label="金額"></div>`).join("");
+    body=`<div class="card"><p class="qtext">${esc(q.q)}</p>
+      <div class="jform">
+        <div class="jside debit"><div class="side-label">借方</div>${rows("d")}</div>
+        <div class="jside credit"><div class="side-label">貸方</div>${rows("c")}</div>
+      </div>
+      <div class="qactions"><button class="btn wide" data-act="judge">答え合わせ</button></div>
+      <div id="fb"></div></div>`;
+  }else if(q.m){
+    body=`<div class="card"><p class="qtext">${esc(q.q)}</p>
+      <div class="choices">${q.ch.map((c,i)=>`<button data-i="${i}" data-act="pick">${esc(c)}</button>`).join("")}</div>
+      <div class="qactions"><button class="btn wide" data-act="judge">答え合わせ</button></div>
+      <div id="fb"></div></div>`;
+  }else{
+    body=`<div class="card"><p class="qtext">${esc(q.q)}</p>
+      <div class="numform"><input id="numans" type="text" inputmode="numeric" placeholder="金額を入力" aria-label="解答金額"><span class="unit">円</span></div>
+      <div class="qactions"><button class="btn wide" data-act="judge">答え合わせ</button></div>
+      <div id="fb"></div></div>`;
+  }
+  return head+body;
+}
+function fmtIn(el){
+  const v=parseInt(String(el.value).replace(/[^0-9]/g,""),10);
+  el.value=isNaN(v)?"":v.toLocaleString("ja-JP");
+}
+function pick(btn){
+  if(Q.judged)return;
+  document.querySelectorAll(".choices button").forEach(b=>b.dataset.sel="");
+  btn.dataset.sel="1";
+}
+function readSide(prefix){
+  const rows=[];
+  for(let r=0;r<3;r++){
+    const acc=$("#"+prefix+r)?$("#"+prefix+r).value:"";
+    const amtRaw=$("#"+prefix+"a"+r)?$("#"+prefix+"a"+r).value:"";
+    const amt=parseInt(String(amtRaw).replace(/[^0-9]/g,""),10);
+    if(acc&&!isNaN(amt)&&amt>0)rows.push([acc,amt]);
+  }
+  return rows;
+}
+function sameSet(a,b){
+  if(a.length!==b.length)return false;
+  const key=x=>x[0]+"|"+x[1];
+  const as=a.map(key).sort().join(";");const bs=b.map(key).sort().join(";");
+  return as===bs;
+}
+function answerTable(q){
+  const row=a=>a.map(x=>esc(x[0])+"　"+num(x[1])).join("<br>");
+  return '<div class="tablewrap"><table class="jt"><tr><th class="dh">借方</th><th class="ch">貸方</th></tr><tr><td>'+row(q.d)+'</td><td>'+row(q.c)+'</td></tr></table></div>';
+}
+function judge(){
+  if(Q.judged)return;
+  const q=findQ(Q.ids[Q.i]);
+  let ok=false,detail="";
+  if(q.j){
+    const d=readSide("d"),c=readSide("c");
+    if(!d.length&&!c.length){alert("借方・貸方に科目と金額を入力してください。");return;}
+    ok=sameSet(d,q.d)&&sameSet(c,q.c);
+    detail="<b>正解の仕訳</b>"+answerTable(q);
+  }else if(q.m){
+    const sel=document.querySelector('.choices button[data-sel="1"]');
+    if(!sel){alert("選択肢を選んでください。");return;}
+    ok=Number(sel.dataset.i)===q.a;
+    detail="<b>正解</b>: "+esc(q.ch[q.a]);
+  }else{
+    const v=parseInt(String($("#numans").value).replace(/[^0-9]/g,""),10);
+    if(isNaN(v)){alert("金額を入力してください。");return;}
+    ok=v===q.a;
+    detail="<b>正解</b>: "+num(q.a)+"円";
+  }
+  Q.judged=true;
+  if(ok){Q.score++;delete S.wrong[q.id];}
+  else{S.wrong[q.id]=true;}
+  save();
+  const last=Q.i===Q.ids.length-1;
+  $("#fb").innerHTML=`<div class="feedback ${ok?"ok":"ng"}">
+    <div class="verdict">${ok?"◯ 正解!":"✕ 不正解"}</div>
+    ${detail}<div class="expl">${esc(q.e)}</div>
+    <div class="qactions"><button class="btn wide" data-act="next">${last?"結果を見る":"次の問題へ"}</button></div>
+  </div>`;
+  $("#fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function nextQ(){
+  if(Q.i<Q.ids.length-1){Q.i++;Q.judged=false;go({name:"quiz"});}
+  else{
+    if(Q.mode==="day"){
+      const st=dayState(Q.day);
+      const rec={score:Q.score,total:Q.ids.length};
+      if(!st.best||rec.score>st.best.score)st.best=rec;
+      st.lesson=true;save();
+    }
+    go({name:"result"});
+  }
+}
+function quitQuiz(){
+  if(confirm("演習を中断しますか?(この回の途中経過は保存されません)"))go(Q.mode==="day"?{name:"day",d:Q.day,tab:"quiz"}:Q.mode==="marks"?{name:"marks"}:{name:"home"});
+}
+
+/* result */
+function resultView(){
+  const total=Q.ids.length;const sc=Q.score;const pct=sc/total;
+  let grade;
+  if(pct===1)grade="全問正解! 完璧です。";
+  else if(pct>=0.85)grade="合格ライン超え。この調子!";
+  else if(pct>=0.6)grade="あと少し。間違えた問題を復習しましょう。";
+  else grade="講義に戻って基礎を確認してからもう一周!";
+  const wrongNow=Q.ids.filter(id=>S.wrong[id]).length;
+  const retry=Q.mode==="day"?`<button class="btn ghost" data-act="startQuiz" data-d="${Q.day}">もう一度挑戦</button>`:Q.mode==="marks"?`<button class="btn ghost" data-act="startMarks">ブックマーク演習をもう一度</button>`:`<button class="btn ghost" data-act="startReview">復習を続ける</button>`;
+  return `<div class="card result">
+    <div class="eyebrow">${Q.mode==="review"?"復習":Q.mode==="marks"?"ブックマーク演習":"DAY "+(Q.day||"")} 結果</div>
+    <div class="score serif">${sc}<small> / ${total}問</small></div>
+    <div class="grade">${grade}</div>
+    ${wrongNow?`<p class="muted" style="font-size:13px">間違えた${wrongNow}問は「復習」リストに追加されました。</p>`:""}
+    <div class="btnrow">
+      ${wrongNow?'<button class="btn" data-act="startReview">間違えた問題をすぐ復習</button>':""}
+      ${retry}
+      <button class="btn ghost" ${goAttr({name:"home"})}>ホームに戻る</button>
+    </div>
+    </div>`;
+}
+
+/* bookmarks */
+function marksView(){
+  const ids=Object.keys(S.marks).map(Number).filter(id=>findQ(id)).sort((a,b)=>a-b);
+  let body;
+  if(!ids.length){
+    body='<div class="card" style="text-align:center;padding:26px 16px"><p style="margin:0 0 4px">ブックマークはまだありません。</p><p class="muted" style="margin:0;font-size:13px">演習中に右上の「☆」を押すと、あとで見直したい問題をここに集められます。</p></div>';
+  }else{
+    body=`<button class="btn wide" data-act="startMarks" style="margin-bottom:14px">ブックマークの問題で演習する(${ids.length}問)</button>`+
+    ids.map(id=>{
+      const q=findQ(id);
+      const ans=q.j?answerTable(q):q.m?"<b>正解</b>: "+esc(q.ch[q.a]):"<b>正解</b>: "+num(q.a)+"円";
+      return `<details class="mk card"><summary><span class="mtag">DAY ${q.day}・${q.j?"仕訳":q.m?"選択":"計算"}</span>${esc(q.q)}</summary>
+        <div class="mbody">${ans}<div class="expl">${esc(q.e)}</div>
+        <button class="btn ghost" data-act="unmark" data-id="${id}" style="padding:8px 14px;font-size:13px">★ ブックマークを外す</button></div></details>`;
+    }).join("");
+  }
+  return `<button class="crumb" ${goAttr({name:"home"})}>← ホームに戻る</button>
+    <div class="dayhead"><div class="eyebrow">BOOKMARKS</div><h1 class="serif">ブックマーク</h1>
+    <div class="meta">見直したい問題のリスト。タップで答えと解説を確認できます。</div></div>${body}`;
+}
+
+/* glossary */
+const GLOSSARY=[
+{c:"資産の勘定科目",tag:"a",tagName:"資産",items:[
+["現金","通貨のほか、他人振出しの小切手や普通為替証書など、すぐ換金できるもの。自己振出しの小切手は当座預金で処理する。"],
+["小口現金","日々の少額の支払い用に係へ前渡ししてある現金。定額資金前渡制(インプレスト・システム)で管理する。"],
+["普通預金","いつでも出し入れできる預金口座。"],
+["当座預金","小切手で支払うための無利息の口座。小切手を振り出したら当座預金の減少。"],
+["受取手形","約束手形を受け取ったことによる、期日に代金を受け取る権利。"],
+["売掛金","商品を掛けで売ったときの、代金をあとで受け取る権利。"],
+["クレジット売掛金","クレジットカード払いで販売したときの、信販会社から代金を受け取る権利。"],
+["電子記録債権","手形の電子版。発生記録により生じる、期日に代金を受け取る権利。"],
+["繰越商品","期末に売れ残った商品の原価(在庫)。財務諸表では「商品」と表示。"],
+["前払金","商品を受け取る前に支払った内金・手付金。商品を受け取る権利。"],
+["未収入金","商品以外のもの(備品・土地など)を売った代金の未回収分。"],
+["仮払金","出張旅費の概算払いなど、内容や金額がまだ確定していない支出。"],
+["立替金","従業員などが負担すべき金額を会社が一時的に立て替えたもの。"],
+["貸付金","借用証書でお金を貸したことによる、返してもらう権利。手形を受け取って貸したら手形貸付金。"],
+["受取商品券","自治体などが発行した商品券を受け取ったもの。あとで換金できる。"],
+["差入保証金","店舗などを借りるときに差し入れた敷金・保証金。退去時に返還される。"],
+["貯蔵品","決算日に未使用だった収入印紙・郵便切手を資産に振り替えたもの。"],
+["前払費用","家賃・保険料などのうち次期の分を先に払った額(前払家賃・前払保険料など)。経過勘定のひとつ。"],
+["未収収益","当期の収益なのにまだ受け取っていない額(未収利息など)。経過勘定のひとつ。"],
+["仮払法人税等","法人税等の中間納付額。決算で確定額と精算する。"],
+["仮払消費税","仕入などの際に支払った消費税(税抜方式)。決算で仮受消費税と相殺する。"],
+["建物・備品・車両運搬具・土地","有形固定資産。購入代価+付随費用が取得原価。土地以外は減価償却する。"]
+]},
+{c:"負債の勘定科目",tag:"l",tagName:"負債",items:[
+["買掛金","商品を掛けで仕入れた代金を、あとで支払う義務。"],
+["支払手形","約束手形を振り出したことによる、期日に支払う義務。"],
+["電子記録債務","電子記録による支払義務。買掛金から振り替える。"],
+["前受金","商品を渡す前に受け取った内金・手付金。商品を渡す義務。"],
+["未払金","商品以外のもの(備品など)を買った代金の未払い分。"],
+["仮受金","内容不明の入金。内容が判明したら正しい科目へ振り替える。"],
+["所得税預り金","給料から天引きした源泉所得税。後日、税務署へ納付する。"],
+["借入金","借りたお金を返す義務。手形を振り出して借りたら手形借入金。"],
+["当座借越","決算日に当座預金が貸方残高(マイナス)のとき、振り替える負債。"],
+["未払費用","当期の費用なのにまだ支払っていない額(未払利息など)。経過勘定のひとつ。"],
+["前受収益","次期の分の収益を先に受け取った額(前受家賃など)。経過勘定のひとつ。"],
+["未払配当金","株主総会で決議された、まだ支払っていない配当金。"],
+["未払法人税等","確定した法人税等のうち、これから納付する額。"],
+["未払消費税","仮受消費税と仮払消費税の差額で、これから納付する消費税。"],
+["仮受消費税","売上の際に預かった消費税(税抜方式)。"]
+]},
+{c:"純資産(資本)の勘定科目",tag:"o",tagName:"純資産",items:[
+["資本金","株主が出資した会社の元手。3級では株式発行の払込金額の全額を資本金にする。"],
+["利益準備金","配当を行う際に積立てが義務付けられている準備金。"],
+["繰越利益剰余金","これまでの利益の蓄積。当期純利益がここへ振り替えられ、配当の原資になる。"]
+]},
+{c:"収益の勘定科目",tag:"o",tagName:"収益",items:[
+["売上","商品を売って得た収益。"],
+["受取手数料・受取利息・受取家賃","手数料・利息・家賃を受け取ったことによる収益。"],
+["雑益","原因不明の現金過剰など、少額でほかに当てはまらない収益。"],
+["貸倒引当金戻入","引当金の見積額が残高より少ないとき、差額を戻し入れる収益。"],
+["償却債権取立益","前期以前に貸倒処理した債権を、あとで回収できたときの収益。"],
+["固定資産売却益","固定資産を帳簿価額より高く売ったときの利益。"]
+]},
+{c:"費用の勘定科目",tag:"o",tagName:"費用",items:[
+["仕入","商品の購入原価。引取運賃などの仕入諸掛りを含める。"],
+["発送費","商品を発送するときの運賃(売上諸掛り)。"],
+["給料・支払家賃・保険料・通信費・旅費交通費・消耗品費・支払手数料","名前のとおりの営業費用。"],
+["租税公課","固定資産税や収入印紙代など、費用になる税金・公的負担。"],
+["修繕費","固定資産の現状維持のための修理代(収益的支出)。改良は資本的支出として固定資産に加算。"],
+["支払利息","借入金にかかる利息。"],
+["貸倒引当金繰入","決算で貸倒引当金を追加設定したときの費用。"],
+["貸倒損失","債権が回収不能になったときの損失。当期に発生した債権の貸倒れは全額これ。"],
+["減価償却費","固定資産の価値の減少分を当期の費用にしたもの。"],
+["雑損","原因不明の現金不足など、少額でほかに当てはまらない費用。"],
+["法人税、住民税及び事業税(法人税等)","会社の利益にかかる税金。"],
+["固定資産売却損","固定資産を帳簿価額より安く売ったときの損失。"]
+]},
+{c:"評価勘定・その他",tag:"o",tagName:"その他",items:[
+["貸倒引当金","売掛金などが貸し倒れる場合に備えた見積額。貸借対照表では債権から控除して表示する。"],
+["減価償却累計額","これまでの減価償却費の合計。貸借対照表では固定資産から控除して表示する。"],
+["現金過不足","帳簿と実際の現金のズレを一時的に入れておく勘定。決算までに原因不明なら雑損・雑益へ。"],
+["損益","決算で収益と費用を集めて当期純利益を計算するための勘定。残高は繰越利益剰余金へ。"]
+]},
+{c:"簿記の用語",tag:"o",tagName:"用語",items:[
+["仕訳(しわけ)","取引を借方と貸方に分けて記録すること。"],
+["借方・貸方","仕訳の左側・右側の呼び名。資産の増加と費用の発生は借方、負債・純資産の増加と収益の発生は貸方。"],
+["勘定科目","記録に使う項目の名前。資産・負債・純資産・収益・費用のどれかに属する。"],
+["三分法","商品売買を仕入・売上・繰越商品の3勘定で記帳する方法。"],
+["掛け取引","代金を後日払い・後日受取りとする取引。"],
+["諸掛り(しょがかり)","商品売買に伴う運賃など。仕入側は仕入原価に含め、売上側(当社負担)は発送費として費用にする。"],
+["約束手形","「期日にお金を払います」という証券。3級で出るのは約束手形のみ。"],
+["減価償却(定額法)","固定資産の価値の減少を毎期費用にする手続き。年間額=(取得原価−残存価額)÷耐用年数。期中取得は月割り。"],
+["間接法","減価償却の記帳方法。固定資産を直接減らさず、減価償却累計額に貯める。"],
+["決算・決算整理","期末に帳簿を締め切り財務諸表を作る手続き。その前の修正仕訳が決算整理仕訳。"],
+["売上原価","当期に売れた商品の原価。期首商品+当期仕入−期末商品。「しーくり くりしー」の2本の仕訳で算定。"],
+["差額補充法","貸倒引当金を「見積額−残高」の差額だけ繰り入れる方法。"],
+["経過勘定","前払費用・未払費用・前受収益・未収収益の総称。「前払・未収=資産、前受・未払=負債」。"],
+["再振替仕訳","翌期首に経過勘定を元の費用・収益に戻す逆仕訳。"],
+["精算表","残高試算表→修正記入→損益計算書・貸借対照表の流れを1枚にまとめた表。"],
+["損益計算書(P/L)","1年間の収益と費用から当期純利益を示す書類。"],
+["貸借対照表(B/S)","期末時点の資産・負債・純資産を示す書類。"],
+["試算表","総勘定元帳の記録を集計した一覧表。貸借の合計は必ず一致する。"],
+["主要簿・補助簿","主要簿は仕訳帳と総勘定元帳。補助簿は現金出納帳・仕入帳・売上帳・商品有高帳・売掛金元帳など。"],
+["商品有高帳","商品の受入れ・払出しを原価で記録する補助簿。"],
+["先入先出法","先に仕入れた商品から先に払い出すと仮定して払出単価を決める方法。"],
+["3伝票制","入金伝票(現金が増える)・出金伝票(現金が減る)・振替伝票(それ以外)で起票する方式。"],
+["当期純利益","収益−費用。損益勘定で計算し、繰越利益剰余金へ振り替える。"],
+["ネット試験(CBT)","パソコンで随時受験できる試験方式。60分・100点満点・70点以上で合格。"]
+]}
+];
+function glossaryView(){
+  const secs=GLOSSARY.map(g=>
+    `<h3 class="gcat">${g.c}</h3>`+
+    g.items.map(it=>`<div class="gitem"><dt>${esc(it[0])}<span class="gtag ${g.tag}">${g.tagName}</span></dt><dd>${esc(it[1])}</dd></div>`).join("")
+  ).join("");
+  return `<button class="crumb" ${goAttr({name:"home"})}>← ホームに戻る</button>
+    <div class="dayhead"><div class="eyebrow">GLOSSARY</div><h1 class="serif">用語集</h1>
+    <div class="meta">簿記3級の勘定科目と重要用語 ${GLOSSARY.reduce((n,g)=>n+g.items.length,0)}語</div></div>
+    <div class="gsearch"><input id="gq" type="search" placeholder="用語を検索(例: 売掛金、減価償却)" aria-label="用語を検索"></div>
+    ${secs}`;
+}
+
+/* settings */
+function settingsView(){
+  const wrongCount=Object.keys(S.wrong).length;
+  return `<button class="crumb" ${goAttr({name:"home"})}>← ホームに戻る</button>
+  <h1 class="serif" style="font-size:22px">設定</h1>
+  <div class="card settings">
+    <div class="row"><span class="lbl">学習開始日<small>変更すると各日の日付が振り直されます</small></span>
+      <input type="date" value="${S.start||""}" data-act="changeStart" aria-label="学習開始日"></div>
+    <div class="row"><span class="lbl">復習リスト<small>間違えた問題 ${wrongCount}問</small></span>
+      <button class="btn ghost" data-act="clearWrong" style="padding:8px 14px;font-size:13px">空にする</button></div>
+    <div class="row" style="border-bottom:none"><span class="lbl danger">学習データをリセット<small>進捗・成績・復習リストをすべて削除します</small></span>
+      <button class="btn ghost danger" data-act="resetAll" style="padding:8px 14px;font-size:13px">リセット</button></div>
+  </div>
+  <h2 class="serif" style="font-size:17px;margin:24px 0 8px">データの引き継ぎ</h2>
+  <div class="card">
+    <p class="muted" style="font-size:12.5px;margin:0 0 10px">進捗はこの端末のブラウザに自動保存されます。機種変更や別の端末への引き継ぎには「コードを作成」でコードを控え、新しい端末で貼り付けて復元してください。</p>
+    <textarea id="xfer" class="xfer" rows="4" placeholder="「コードを作成」を押すとここに表示されます。復元するときは、控えておいたコードをここに貼り付けてください。"></textarea>
+    <div class="btnrow2">
+      <button class="btn" data-act="exportData">コードを作成</button>
+      <button class="btn ghost" data-act="copyData">コードをコピー</button>
+    </div>
+    <div class="btnrow2">
+      <button class="btn ghost" data-act="importData">貼り付けたコードから復元</button>
+    </div>
+  </div>
+  <p class="muted" style="font-size:12px;margin-top:14px">iPhoneでは Safari で開き、共有メニューから「ホーム画面に追加」するとアプリのように使えます。</p>`;
+}
+function changeStart(v){if(v){S.start=v;save();render();}}
+function clearWrong(){if(confirm("復習リストを空にしますか?")){S.wrong={};save();render();}}
+function resetAll(){if(confirm("本当にすべての学習データを削除しますか?")){S=blank();save();go({name:"home"});}}
+
+render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}
+</script>
+
+</body>
+</html>
